@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cortex · Research memory</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<aside>
+<header><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="18" cy="18" rx="8" ry="16"/><ellipse cx="18" cy="18" rx="8" ry="16" transform="rotate(60 18 18)"/><ellipse cx="18" cy="18" rx="8" ry="16" transform="rotate(120 18 18)"/></svg>Cortex</header>
+<div class="row"><small>Project</small><button id="add" aria-label="New project">＋</button></div>
+<select id="projects" aria-label="Project"></select>
+<button id="newchat">＋ New conversation</button>
+<small>Conversations</small><nav id="chats"></nav>
+<footer>● &nbsp; Local workspace</footer>
+</aside>
+<main>
+<section id="welcome" hidden><small>Research workspace</small><h1>Keep track of what<br>changed <em>and why.</em></h1><p>Create a project to record decisions and recall them across conversations. Your data stays on this device.</p><button id="create">＋ Create project</button></section>
+<section id="workspace" hidden>
+<div class="row bar"><h2 id="title"></h2><button id="record">＋ Record decision</button></div>
+<div class="columns"><article><div id="messages"></div>
+<form id="ask"><textarea aria-label="Question" name="question" maxlength="1500" rows="2" required placeholder="Ask about a saved topic…"></textarea><button aria-label="Send question">↑</button></form>
+<p class="hint">Local keyword recall · Questions never change decisions.</p></article>
+<section id="panel"><h2>Decision memory</h2><div id="decisions"></div></section></div>
+</section>
+<p role="alert" id="error"></p>
+</main>
+<dialog id="modal"><form id="editor"><div class="row"><h2 id="heading"></h2><button type="button" id="cancel" aria-label="Close">×</button></div><div id="fields"></div><p role="alert" id="warning"></p><button id="submit">Save</button></form></dialog>
+</body></html>

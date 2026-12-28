@@ -1,0 +1,5 @@
+variant,correct,precision,recall,latency_ms,context_bytes,context_tokens,false_update,missed_update,accuracy_history,accuracy_recall,accuracy_tentative,accuracy_unknown,accuracy_update
+A,0.6,0.2667,0.75,0.0025,116.42,22.36,0.0,0.0,0.0,1.0,0.0,1.0,1.0
+B,1.0,0.6,1.0,0.0917,83.88,17.4,0.0,0.0,1.0,1.0,1.0,1.0,1.0
+C,0.8,0.7917,0.875,0.0417,54.66,11.08,0.0,0.0,1.0,1.0,0.0,1.0,1.0
+D,1.0,0.7917,1.0,0.0408,61.12,12.62,0.0,0.0,1.0,1.0,1.0,1.0,1.0

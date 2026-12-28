@@ -1,0 +1,201 @@
+project,group,variant,sources,answer,reason,correct,precision,recall,false_update,missed_update,latency_ms,context_tokens,context_bytes
+Induction motor fault detection,recall,A,"[0, 1, 2]",k-NN,,True,0.3333333333333333,1.0,,,0.006917,24,117
+Induction motor fault detection,recall,B,[0],k-NN,,True,1.0,1.0,,,1.372292,9,36
+Induction motor fault detection,recall,C,[0],k-NN,,True,1.0,1.0,,,0.061583,9,36
+Induction motor fault detection,recall,D,[0],k-NN,,True,1.0,1.0,,,0.046625,9,36
+Induction motor fault detection,tentative,A,"[1, 2, 3]",,,False,0.3333333333333333,0.5,False,,0.006542,21,108
+Induction motor fault detection,tentative,B,"[0, 3]",k-NN,,True,1.0,1.0,False,,0.145292,14,63
+Induction motor fault detection,tentative,C,[3],,,False,1.0,0.5,False,,0.089166,5,27
+Induction motor fault detection,tentative,D,"[0, 3]",k-NN,,True,1.0,1.0,False,,0.059208,14,63
+Induction motor fault detection,update,A,"[4, 5, 6]",SVM,test a margin-based classifier,True,0.3333333333333333,1.0,,False,0.004875,23,125
+Induction motor fault detection,update,B,"[0, 3, 4]",SVM,test a margin-based classifier,True,0.3333333333333333,1.0,,False,0.149042,26,131
+Induction motor fault detection,update,C,"[3, 4]",SVM,test a margin-based classifier,True,0.5,1.0,,False,0.070917,17,95
+Induction motor fault detection,update,D,"[3, 4]",SVM,test a margin-based classifier,True,0.5,1.0,,False,0.074375,17,95
+Induction motor fault detection,history,A,"[4, 5, 6]",SVM,test a margin-based classifier,False,0.3333333333333333,0.5,,,0.003375,23,125
+Induction motor fault detection,history,B,"[0, 3, 4]",SVM,test a margin-based classifier,True,0.6666666666666666,1.0,,,0.113459,26,131
+Induction motor fault detection,history,C,"[0, 3, 4]",SVM,test a margin-based classifier,True,0.6666666666666666,1.0,,,0.049083,26,131
+Induction motor fault detection,history,D,"[0, 3, 4]",SVM,test a margin-based classifier,True,0.6666666666666666,1.0,,,0.0615,26,131
+Induction motor fault detection,unknown,A,"[4, 5, 6]",,,True,0.0,,,,0.004208,23,125
+Induction motor fault detection,unknown,B,"[0, 1, 6]",,,True,0.0,,,,0.145917,21,99
+Induction motor fault detection,unknown,C,[],,,True,,,,,0.075417,0,0
+Induction motor fault detection,unknown,D,[],,,True,,,,,0.105542,0,0
+Battery state of charge,recall,A,"[0, 1, 2]",EKF,,True,0.3333333333333333,1.0,,,0.004417,22,107
+Battery state of charge,recall,B,[0],EKF,,True,1.0,1.0,,,0.1175,6,26
+Battery state of charge,recall,C,[0],EKF,,True,1.0,1.0,,,0.047792,6,26
+Battery state of charge,recall,D,[0],EKF,,True,1.0,1.0,,,0.046791,6,26
+Battery state of charge,tentative,A,"[1, 2, 3]",,,False,0.3333333333333333,0.5,False,,0.003625,22,107
+Battery state of charge,tentative,B,"[0, 3]",EKF,,True,1.0,1.0,False,,0.096041,13,52
+Battery state of charge,tentative,C,[3],,,False,1.0,0.5,False,,0.056584,6,26
+Battery state of charge,tentative,D,"[0, 3]",EKF,,True,1.0,1.0,False,,0.045791,13,52
+Battery state of charge,update,A,"[4, 5, 6]",UKF,propagate nonlinear uncertainty,True,0.3333333333333333,1.0,,False,0.004542,22,125
+Battery state of charge,update,B,"[0, 3, 4]",UKF,propagate nonlinear uncertainty,True,0.3333333333333333,1.0,,False,0.137917,24,120
+Battery state of charge,update,C,"[3, 4]",UKF,propagate nonlinear uncertainty,True,0.5,1.0,,False,0.124292,17,94
+Battery state of charge,update,D,"[3, 4]",UKF,propagate nonlinear uncertainty,True,0.5,1.0,,False,0.093958,17,94
+Battery state of charge,history,A,"[4, 5, 6]",UKF,propagate nonlinear uncertainty,False,0.3333333333333333,0.5,,,0.004834,22,125
+Battery state of charge,history,B,"[0, 3, 4]",UKF,propagate nonlinear uncertainty,True,0.6666666666666666,1.0,,,0.159583,24,120
+Battery state of charge,history,C,"[0, 3, 4]",UKF,propagate nonlinear uncertainty,True,0.6666666666666666,1.0,,,0.045667,24,120
+Battery state of charge,history,D,"[0, 3, 4]",UKF,propagate nonlinear uncertainty,True,0.6666666666666666,1.0,,,0.049625,24,120
+Battery state of charge,unknown,A,"[4, 5, 6]",,,True,0.0,,,,0.002958,22,125
+Battery state of charge,unknown,B,"[1, 6]",,,True,0.0,,,,0.093792,12,63
+Battery state of charge,unknown,C,[],,,True,,,,,0.048917,0,0
+Battery state of charge,unknown,D,[],,,True,,,,,0.050458,0,0
+Load forecasting,recall,A,"[0, 1, 2]",24 hours,,True,0.3333333333333333,1.0,,,0.003084,24,118
+Load forecasting,recall,B,[0],24 hours,,True,1.0,1.0,,,0.066666,9,37
+Load forecasting,recall,C,[0],24 hours,,True,1.0,1.0,,,0.045083,9,37
+Load forecasting,recall,D,[0],24 hours,,True,1.0,1.0,,,0.039916,9,37
+Load forecasting,tentative,A,"[1, 2, 3]",,,False,0.3333333333333333,0.5,False,,0.003375,23,110
+Load forecasting,tentative,B,"[0, 3]",24 hours,,True,1.0,1.0,False,,0.069375,16,66
+Load forecasting,tentative,C,[3],,,False,1.0,0.5,False,,0.055917,7,29
+Load forecasting,tentative,D,"[0, 3]",24 hours,,True,1.0,1.0,False,,0.046,16,66
+Load forecasting,update,A,"[4, 5, 6]",48 hours,support day-ahead bids,True,0.3333333333333333,1.0,,False,0.002875,24,119
+Load forecasting,update,B,"[0, 3, 4]",48 hours,support day-ahead bids,True,0.3333333333333333,1.0,,False,0.090833,29,128
+Load forecasting,update,C,"[3, 4]",48 hours,support day-ahead bids,True,0.5,1.0,,False,0.065708,20,91
+Load forecasting,update,D,"[3, 4]",48 hours,support day-ahead bids,True,0.5,1.0,,False,0.099625,20,91
+Load forecasting,history,A,"[4, 5, 6]",48 hours,support day-ahead bids,False,0.3333333333333333,0.5,,,0.004167,24,119
+Load forecasting,history,B,"[0, 3, 4]",48 hours,support day-ahead bids,True,0.6666666666666666,1.0,,,0.136208,29,128
+Load forecasting,history,C,"[0, 3, 4]",48 hours,support day-ahead bids,True,0.6666666666666666,1.0,,,0.049917,29,128
+Load forecasting,history,D,"[0, 3, 4]",48 hours,support day-ahead bids,True,0.6666666666666666,1.0,,,0.044791,29,128
+Load forecasting,unknown,A,"[4, 5, 6]",,,True,0.0,,,,0.002666,24,119
+Load forecasting,unknown,B,"[0, 1, 6]",,,True,0.0,,,,0.087375,21,100
+Load forecasting,unknown,C,[],,,True,,,,,0.038875,0,0
+Load forecasting,unknown,D,[],,,True,,,,,0.040541,0,0
+Solar power prediction,recall,A,"[0, 1, 2]",irradiance,,True,0.3333333333333333,1.0,,,0.002542,22,112
+Solar power prediction,recall,B,[0],irradiance,,True,1.0,1.0,,,0.051917,6,31
+Solar power prediction,recall,C,[0],irradiance,,True,1.0,1.0,,,0.036667,6,31
+Solar power prediction,recall,D,[0],irradiance,,True,1.0,1.0,,,0.033209,6,31
+Solar power prediction,tentative,A,"[1, 2, 3]",,,False,0.3333333333333333,0.5,False,,0.002792,22,113
+Solar power prediction,tentative,B,"[0, 3]",irradiance,,True,1.0,1.0,False,,0.052458,13,63
+Solar power prediction,tentative,C,[3],,,False,1.0,0.5,False,,0.046792,6,32
+Solar power prediction,tentative,D,"[0, 3]",irradiance,,True,1.0,1.0,False,,0.039458,13,63
+Solar power prediction,update,A,"[4, 5, 6]",cloud cover,study cloud transients,True,0.3333333333333333,1.0,,False,0.002375,23,122
+Solar power prediction,update,B,"[0, 3, 4]",cloud cover,study cloud transients,True,0.3333333333333333,1.0,,False,0.070917,25,128
+Solar power prediction,update,C,"[3, 4]",cloud cover,study cloud transients,True,0.5,1.0,,False,0.058166,18,97
+Solar power prediction,update,D,"[3, 4]",cloud cover,study cloud transients,True,0.5,1.0,,False,0.057417,18,97
+Solar power prediction,history,A,"[4, 5, 6]",cloud cover,study cloud transients,False,0.3333333333333333,0.5,,,0.002375,23,122
+Solar power prediction,history,B,"[0, 3, 4]",cloud cover,study cloud transients,True,0.6666666666666666,1.0,,,0.068417,25,128
+Solar power prediction,history,C,"[0, 3, 4]",cloud cover,study cloud transients,True,0.6666666666666666,1.0,,,0.037458,25,128
+Solar power prediction,history,D,"[0, 3, 4]",cloud cover,study cloud transients,True,0.6666666666666666,1.0,,,0.035958,25,128
+Solar power prediction,unknown,A,"[4, 5, 6]",,,True,0.0,,,,0.001875,23,122
+Solar power prediction,unknown,B,"[1, 6]",,,True,0.0,,,,0.055666,12,63
+Solar power prediction,unknown,C,[],,,True,,,,,0.032875,0,0
+Solar power prediction,unknown,D,[],,,True,,,,,0.03475,0,0
+Agent memory,recall,A,"[0, 1, 2]",FAISS,,True,0.3333333333333333,1.0,,,0.00175,24,120
+Agent memory,recall,B,[0],FAISS,,True,1.0,1.0,,,0.040417,9,39
+Agent memory,recall,C,[0],FAISS,,True,1.0,1.0,,,0.034208,9,39
+Agent memory,recall,D,[0],FAISS,,True,1.0,1.0,,,0.030958,9,39
+Agent memory,tentative,A,"[1, 2, 3]",,,False,0.3333333333333333,0.5,False,,0.001917,24,113
+Agent memory,tentative,B,"[0, 3]",FAISS,,True,1.0,1.0,False,,0.043625,17,71
+Agent memory,tentative,C,[3],,,False,1.0,0.5,False,,0.045458,8,32
+Agent memory,tentative,D,"[0, 3]",FAISS,,True,1.0,1.0,False,,0.036667,17,71
+Agent memory,update,A,"[4, 5, 6]",Qdrant,filter by project,True,0.3333333333333333,1.0,,False,0.001833,24,117
+Agent memory,update,B,"[0, 3, 4]",Qdrant,filter by project,True,0.3333333333333333,1.0,,False,0.063125,30,131
+Agent memory,update,C,"[3, 4]",Qdrant,filter by project,True,0.5,1.0,,False,0.050042,21,92
+Agent memory,update,D,"[3, 4]",Qdrant,filter by project,True,0.5,1.0,,False,0.054084,21,92
+Agent memory,history,A,"[4, 5, 6]",Qdrant,filter by project,False,0.3333333333333333,0.5,,,0.002042,24,117
+Agent memory,history,B,"[0, 3, 4]",Qdrant,filter by project,True,0.6666666666666666,1.0,,,0.061666,30,131
+Agent memory,history,C,"[0, 3, 4]",Qdrant,filter by project,True,0.6666666666666666,1.0,,,0.036083,30,131
+Agent memory,history,D,"[0, 3, 4]",Qdrant,filter by project,True,0.6666666666666666,1.0,,,0.039417,30,131
+Agent memory,unknown,A,"[4, 5, 6]",,,True,0.0,,,,0.002042,24,117
+Agent memory,unknown,B,"[0, 1, 6]",,,True,0.0,,,,0.05775,21,102
+Agent memory,unknown,C,[],,,True,,,,,0.034833,0,0
+Agent memory,unknown,D,[],,,True,,,,,0.036083,0,0
+Software architecture,recall,A,"[0, 1, 2]",PostgreSQL,,True,0.3333333333333333,1.0,,,0.001833,21,113
+Software architecture,recall,B,[0],PostgreSQL,,True,1.0,1.0,,,0.036458,5,32
+Software architecture,recall,C,[0],PostgreSQL,,True,1.0,1.0,,,0.030291,5,32
+Software architecture,recall,D,[0],PostgreSQL,,True,1.0,1.0,,,0.028041,5,32
+Software architecture,tentative,A,"[1, 2, 3]",,,False,0.3333333333333333,0.5,False,,0.002041,21,110
+Software architecture,tentative,B,"[0, 3]",PostgreSQL,,True,1.0,1.0,False,,0.04125,11,61
+Software architecture,tentative,C,[3],,,False,1.0,0.5,False,,0.039625,5,29
+Software architecture,tentative,D,"[0, 3]",PostgreSQL,,True,1.0,1.0,False,,0.030834,11,61
+Software architecture,update,A,"[4, 5, 6]",MongoDB,support flexible documents,True,0.3333333333333333,1.0,,False,0.001667,21,123
+Software architecture,update,B,"[0, 3, 4]",MongoDB,support flexible documents,True,0.3333333333333333,1.0,,False,0.050042,21,127
+Software architecture,update,C,"[3, 4]",MongoDB,support flexible documents,True,0.5,1.0,,False,0.042667,15,95
+Software architecture,update,D,"[3, 4]",MongoDB,support flexible documents,True,0.5,1.0,,False,0.043792,15,95
+Software architecture,history,A,"[4, 5, 6]",MongoDB,support flexible documents,False,0.3333333333333333,0.5,,,0.001667,21,123
+Software architecture,history,B,"[0, 3, 4]",MongoDB,support flexible documents,True,0.6666666666666666,1.0,,,0.05125,21,127
+Software architecture,history,C,"[0, 3, 4]",MongoDB,support flexible documents,True,0.6666666666666666,1.0,,,0.029875,21,127
+Software architecture,history,D,"[0, 3, 4]",MongoDB,support flexible documents,True,0.6666666666666666,1.0,,,0.032042,21,127
+Software architecture,unknown,A,"[4, 5, 6]",,,True,0.0,,,,0.001625,21,123
+Software architecture,unknown,B,"[1, 6]",,,True,0.0,,,,0.048375,12,63
+Software architecture,unknown,C,[],,,True,,,,,0.036209,0,0
+Software architecture,unknown,D,[],,,True,,,,,0.04025,0,0
+Bearing diagnosis,recall,A,"[0, 1, 2]",accelerometer,,True,0.3333333333333333,1.0,,,0.001875,22,122
+Bearing diagnosis,recall,B,[0],accelerometer,,True,1.0,1.0,,,0.063875,7,41
+Bearing diagnosis,recall,C,[0],accelerometer,,True,1.0,1.0,,,0.026834,7,41
+Bearing diagnosis,recall,D,[0],accelerometer,,True,1.0,1.0,,,0.02525,7,41
+Bearing diagnosis,tentative,A,"[1, 2, 3]",,,False,0.3333333333333333,0.5,False,,0.001791,21,111
+Bearing diagnosis,tentative,B,"[0, 3]",accelerometer,,True,1.0,1.0,False,,0.037166,12,71
+Bearing diagnosis,tentative,C,[3],,,False,1.0,0.5,False,,0.034417,5,30
+Bearing diagnosis,tentative,D,"[0, 3]",accelerometer,,True,1.0,1.0,False,,0.029167,12,71
+Bearing diagnosis,update,A,"[4, 5, 6]",microphone,avoid contact mounting,True,0.3333333333333333,1.0,,False,0.001583,21,120
+Bearing diagnosis,update,B,"[0, 3, 4]",microphone,avoid contact mounting,True,0.3333333333333333,1.0,,False,0.051584,22,134
+Bearing diagnosis,update,C,"[3, 4]",microphone,avoid contact mounting,True,0.5,1.0,,False,0.040375,15,93
+Bearing diagnosis,update,D,"[3, 4]",microphone,avoid contact mounting,True,0.5,1.0,,False,0.040875,15,93
+Bearing diagnosis,history,A,"[4, 5, 6]",microphone,avoid contact mounting,False,0.3333333333333333,0.5,,,0.001875,21,120
+Bearing diagnosis,history,B,"[0, 3, 4]",microphone,avoid contact mounting,True,0.6666666666666666,1.0,,,0.050709,22,134
+Bearing diagnosis,history,C,"[0, 3, 4]",microphone,avoid contact mounting,True,0.6666666666666666,1.0,,,0.027958,22,134
+Bearing diagnosis,history,D,"[0, 3, 4]",microphone,avoid contact mounting,True,0.6666666666666666,1.0,,,0.030333,22,134
+Bearing diagnosis,unknown,A,"[4, 5, 6]",,,True,0.0,,,,0.001625,21,120
+Bearing diagnosis,unknown,B,"[0, 1, 6]",,,True,0.0,,,,0.046375,19,104
+Bearing diagnosis,unknown,C,[],,,True,,,,,0.027541,0,0
+Bearing diagnosis,unknown,D,[],,,True,,,,,0.028166,0,0
+Battery state of charge II,recall,A,"[0, 1, 2]",CALCE,,True,0.3333333333333333,1.0,,,0.001625,22,107
+Battery state of charge II,recall,B,[0],CALCE,,True,1.0,1.0,,,0.028792,6,26
+Battery state of charge II,recall,C,[0],CALCE,,True,1.0,1.0,,,0.029916,6,26
+Battery state of charge II,recall,D,[0],CALCE,,True,1.0,1.0,,,0.021625,6,26
+Battery state of charge II,tentative,A,"[1, 2, 3]",,,False,0.3333333333333333,0.5,False,,0.00225,21,106
+Battery state of charge II,tentative,B,"[0, 3]",CALCE,,True,1.0,1.0,False,,0.031125,12,51
+Battery state of charge II,tentative,C,[3],,,False,1.0,0.5,False,,0.030084,5,25
+Battery state of charge II,tentative,D,"[0, 3]",CALCE,,True,1.0,1.0,False,,0.026125,12,51
+Battery state of charge II,update,A,"[4, 5, 6]",NASA,include more cycling profiles,True,0.3333333333333333,1.0,,False,0.0015,22,122
+Battery state of charge II,update,B,"[0, 3, 4]",NASA,include more cycling profiles,True,0.3333333333333333,1.0,,False,0.046041,23,116
+Battery state of charge II,update,C,"[3, 4]",NASA,include more cycling profiles,True,0.5,1.0,,False,0.035792,16,90
+Battery state of charge II,update,D,"[3, 4]",NASA,include more cycling profiles,True,0.5,1.0,,False,0.03725,16,90
+Battery state of charge II,history,A,"[4, 5, 6]",NASA,include more cycling profiles,False,0.3333333333333333,0.5,,,0.001458,22,122
+Battery state of charge II,history,B,"[0, 3, 4]",NASA,include more cycling profiles,True,0.6666666666666666,1.0,,,0.047125,23,116
+Battery state of charge II,history,C,"[0, 3, 4]",NASA,include more cycling profiles,True,0.6666666666666666,1.0,,,0.026208,23,116
+Battery state of charge II,history,D,"[0, 3, 4]",NASA,include more cycling profiles,True,0.6666666666666666,1.0,,,0.027917,23,116
+Battery state of charge II,unknown,A,"[4, 5, 6]",,,True,0.0,,,,0.001417,22,122
+Battery state of charge II,unknown,B,"[1, 6]",,,True,0.0,,,,0.043459,12,63
+Battery state of charge II,unknown,C,[],,,True,,,,,0.025334,0,0
+Battery state of charge II,unknown,D,[],,,True,,,,,0.026875,0,0
+Solar forecasting,recall,A,"[0, 1, 2]",RMSE,,True,0.3333333333333333,1.0,,,0.001417,23,113
+Solar forecasting,recall,B,[0],RMSE,,True,1.0,1.0,,,0.029542,8,32
+Solar forecasting,recall,C,[0],RMSE,,True,1.0,1.0,,,0.023667,8,32
+Solar forecasting,recall,D,[0],RMSE,,True,1.0,1.0,,,0.020083,8,32
+Solar forecasting,tentative,A,"[1, 2, 3]",,,False,0.3333333333333333,0.5,False,,0.001667,22,104
+Solar forecasting,tentative,B,"[0, 3]",RMSE,,True,1.0,1.0,False,,0.03,14,55
+Solar forecasting,tentative,C,[3],,,False,1.0,0.5,False,,0.027875,6,23
+Solar forecasting,tentative,D,"[0, 3]",RMSE,,True,1.0,1.0,False,,0.02375,14,55
+Solar forecasting,update,A,"[4, 5, 6]",MAE,limit outlier sensitivity,True,0.3333333333333333,1.0,,False,0.0015,22,116
+Solar forecasting,update,B,"[0, 3, 4]",MAE,limit outlier sensitivity,True,0.3333333333333333,1.0,,False,0.042875,25,114
+Solar forecasting,update,C,"[3, 4]",MAE,limit outlier sensitivity,True,0.5,1.0,,False,0.032875,17,82
+Solar forecasting,update,D,"[3, 4]",MAE,limit outlier sensitivity,True,0.5,1.0,,False,0.035042,17,82
+Solar forecasting,history,A,"[4, 5, 6]",MAE,limit outlier sensitivity,False,0.3333333333333333,0.5,,,0.0015,22,116
+Solar forecasting,history,B,"[0, 3, 4]",MAE,limit outlier sensitivity,True,0.6666666666666666,1.0,,,0.043333,25,114
+Solar forecasting,history,C,"[0, 3, 4]",MAE,limit outlier sensitivity,True,0.6666666666666666,1.0,,,0.023708,25,114
+Solar forecasting,history,D,"[0, 3, 4]",MAE,limit outlier sensitivity,True,0.6666666666666666,1.0,,,0.0265,25,114
+Solar forecasting,unknown,A,"[4, 5, 6]",,,True,0.0,,,,0.001291,22,116
+Solar forecasting,unknown,B,"[0, 1, 6]",,,True,0.0,,,,0.042083,20,95
+Solar forecasting,unknown,C,[],,,True,,,,,0.026042,0,0
+Solar forecasting,unknown,D,[],,,True,,,,,0.027875,0,0
+Agent memory II,recall,A,"[0, 1, 2]",HNSW,,True,0.3333333333333333,1.0,,,0.001292,23,104
+Agent memory II,recall,B,[0],HNSW,,True,1.0,1.0,,,0.025875,7,23
+Agent memory II,recall,C,[0],HNSW,,True,1.0,1.0,,,0.021875,7,23
+Agent memory II,recall,D,[0],HNSW,,True,1.0,1.0,,,0.019958,7,23
+Agent memory II,tentative,A,"[1, 2, 3]",,,False,0.3333333333333333,0.5,False,,0.001917,22,103
+Agent memory II,tentative,B,"[0, 3]",HNSW,,True,1.0,1.0,False,,0.029041,14,45
+Agent memory II,tentative,C,[3],,,False,1.0,0.5,False,,0.027375,6,22
+Agent memory II,tentative,D,"[0, 3]",HNSW,,True,1.0,1.0,False,,0.02325,14,45
+Agent memory II,update,A,"[4, 5, 6]",IVF,reduce memory overhead,True,0.3333333333333333,1.0,,False,0.002,22,112
+Agent memory II,update,B,"[0, 3, 4]",IVF,reduce memory overhead,True,0.3333333333333333,1.0,,False,0.041083,25,100
+Agent memory II,update,C,"[3, 4]",IVF,reduce memory overhead,True,0.5,1.0,,False,0.032166,17,77
+Agent memory II,update,D,"[3, 4]",IVF,reduce memory overhead,True,0.5,1.0,,False,0.034083,17,77
+Agent memory II,history,A,"[4, 5, 6]",IVF,reduce memory overhead,False,0.3333333333333333,0.5,,,0.001375,22,112
+Agent memory II,history,B,"[0, 3, 4]",IVF,reduce memory overhead,True,0.6666666666666666,1.0,,,0.041125,25,100
+Agent memory II,history,C,"[0, 3, 4]",IVF,reduce memory overhead,True,0.6666666666666666,1.0,,,0.023459,25,100
+Agent memory II,history,D,"[0, 3, 4]",IVF,reduce memory overhead,True,0.6666666666666666,1.0,,,0.032834,25,100
+Agent memory II,unknown,A,"[4, 5, 6]",,,True,0.0,,,,0.001334,22,112
+Agent memory II,unknown,B,"[1, 6]",,,True,0.0,,,,0.0395,12,63
+Agent memory II,unknown,C,[],,,True,,,,,0.025167,0,0
+Agent memory II,unknown,D,[],,,True,,,,,0.027042,0,0

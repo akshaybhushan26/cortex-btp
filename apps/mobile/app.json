@@ -1,0 +1,25 @@
+{
+  "plugins": [
+    "expo-router",
+    "expo-status-bar",
+    "expo-sqlite",
+    "expo-secure-store",
+    "expo-font",
+    "expo-splash-screen"
+  ],
+  "name": "Cortex",
+  "slug": "cortex-btp",
+  "scheme": "cortex",
+  "userInterfaceStyle": "automatic",
+  "ios": {
+    "bundleIdentifier": "in.ac.dtu.cortex",
+    "infoPlist": {
+      "NSAppTransportSecurity": {
+        "NSAllowsLocalNetworking": true
+      }
+    }
+  },
+  "android": {
+    "package": "in.ac.dtu.cortex"
+  }
+}

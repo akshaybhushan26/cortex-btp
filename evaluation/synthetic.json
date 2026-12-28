@@ -1,0 +1,882 @@
+[
+  {
+    "project": "Induction motor fault detection",
+    "group": "recall",
+    "sessions": [
+      "We selected k-NN as the classifier.",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday"
+    ],
+    "question": "Which classifier did we select?",
+    "evidence": [
+      0
+    ],
+    "answer": "k-NN",
+    "reason": ""
+  },
+  {
+    "project": "Induction motor fault detection",
+    "group": "tentative",
+    "sessions": [
+      "We selected k-NN as the classifier.",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: classifier = SVM"
+    ],
+    "question": "What is our confirmed classifier?",
+    "evidence": [
+      0,
+      3
+    ],
+    "answer": "k-NN",
+    "reason": ""
+  },
+  {
+    "project": "Induction motor fault detection",
+    "group": "update",
+    "sessions": [
+      "We selected k-NN as the classifier.",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: classifier = SVM",
+      "Correction: classifier = SVM because test a margin-based classifier",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "Which classifier are we using now?",
+    "evidence": [
+      4
+    ],
+    "answer": "SVM",
+    "reason": ""
+  },
+  {
+    "project": "Induction motor fault detection",
+    "group": "history",
+    "sessions": [
+      "We selected k-NN as the classifier.",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: classifier = SVM",
+      "Correction: classifier = SVM because test a margin-based classifier",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "Why did we replace k-NN as our classifier?",
+    "evidence": [
+      0,
+      4
+    ],
+    "answer": "SVM",
+    "reason": "test a margin-based classifier"
+  },
+  {
+    "project": "Induction motor fault detection",
+    "group": "unknown",
+    "sessions": [
+      "We selected k-NN as the classifier.",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: classifier = SVM",
+      "Correction: classifier = SVM because test a margin-based classifier",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "What is the chosen rotor speed?",
+    "evidence": [],
+    "answer": null,
+    "reason": ""
+  },
+  {
+    "project": "Battery state of charge",
+    "group": "recall",
+    "sessions": [
+      "Decision: estimator = EKF",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday"
+    ],
+    "question": "Which estimator did we select?",
+    "evidence": [
+      0
+    ],
+    "answer": "EKF",
+    "reason": ""
+  },
+  {
+    "project": "Battery state of charge",
+    "group": "tentative",
+    "sessions": [
+      "Decision: estimator = EKF",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: estimator = UKF"
+    ],
+    "question": "What is our confirmed estimator?",
+    "evidence": [
+      0,
+      3
+    ],
+    "answer": "EKF",
+    "reason": ""
+  },
+  {
+    "project": "Battery state of charge",
+    "group": "update",
+    "sessions": [
+      "Decision: estimator = EKF",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: estimator = UKF",
+      "Correction: estimator = UKF because propagate nonlinear uncertainty",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "Which estimator are we using now?",
+    "evidence": [
+      4
+    ],
+    "answer": "UKF",
+    "reason": ""
+  },
+  {
+    "project": "Battery state of charge",
+    "group": "history",
+    "sessions": [
+      "Decision: estimator = EKF",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: estimator = UKF",
+      "Correction: estimator = UKF because propagate nonlinear uncertainty",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "Why did we replace EKF as our estimator?",
+    "evidence": [
+      0,
+      4
+    ],
+    "answer": "UKF",
+    "reason": "propagate nonlinear uncertainty"
+  },
+  {
+    "project": "Battery state of charge",
+    "group": "unknown",
+    "sessions": [
+      "Decision: estimator = EKF",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: estimator = UKF",
+      "Correction: estimator = UKF because propagate nonlinear uncertainty",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "What is the chosen cell supplier?",
+    "evidence": [],
+    "answer": null,
+    "reason": ""
+  },
+  {
+    "project": "Load forecasting",
+    "group": "recall",
+    "sessions": [
+      "We selected 24 hours as the horizon.",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday"
+    ],
+    "question": "Which horizon did we select?",
+    "evidence": [
+      0
+    ],
+    "answer": "24 hours",
+    "reason": ""
+  },
+  {
+    "project": "Load forecasting",
+    "group": "tentative",
+    "sessions": [
+      "We selected 24 hours as the horizon.",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: horizon = 48 hours"
+    ],
+    "question": "What is our confirmed horizon?",
+    "evidence": [
+      0,
+      3
+    ],
+    "answer": "24 hours",
+    "reason": ""
+  },
+  {
+    "project": "Load forecasting",
+    "group": "update",
+    "sessions": [
+      "We selected 24 hours as the horizon.",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: horizon = 48 hours",
+      "Correction: horizon = 48 hours because support day-ahead bids",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "Which horizon are we using now?",
+    "evidence": [
+      4
+    ],
+    "answer": "48 hours",
+    "reason": ""
+  },
+  {
+    "project": "Load forecasting",
+    "group": "history",
+    "sessions": [
+      "We selected 24 hours as the horizon.",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: horizon = 48 hours",
+      "Correction: horizon = 48 hours because support day-ahead bids",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "Why did we replace 24 hours as our horizon?",
+    "evidence": [
+      0,
+      4
+    ],
+    "answer": "48 hours",
+    "reason": "support day-ahead bids"
+  },
+  {
+    "project": "Load forecasting",
+    "group": "unknown",
+    "sessions": [
+      "We selected 24 hours as the horizon.",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: horizon = 48 hours",
+      "Correction: horizon = 48 hours because support day-ahead bids",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "What is the chosen station?",
+    "evidence": [],
+    "answer": null,
+    "reason": ""
+  },
+  {
+    "project": "Solar power prediction",
+    "group": "recall",
+    "sessions": [
+      "Decision: feature = irradiance",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday"
+    ],
+    "question": "Which feature did we select?",
+    "evidence": [
+      0
+    ],
+    "answer": "irradiance",
+    "reason": ""
+  },
+  {
+    "project": "Solar power prediction",
+    "group": "tentative",
+    "sessions": [
+      "Decision: feature = irradiance",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: feature = cloud cover"
+    ],
+    "question": "What is our confirmed feature?",
+    "evidence": [
+      0,
+      3
+    ],
+    "answer": "irradiance",
+    "reason": ""
+  },
+  {
+    "project": "Solar power prediction",
+    "group": "update",
+    "sessions": [
+      "Decision: feature = irradiance",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: feature = cloud cover",
+      "Correction: feature = cloud cover because study cloud transients",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "Which feature are we using now?",
+    "evidence": [
+      4
+    ],
+    "answer": "cloud cover",
+    "reason": ""
+  },
+  {
+    "project": "Solar power prediction",
+    "group": "history",
+    "sessions": [
+      "Decision: feature = irradiance",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: feature = cloud cover",
+      "Correction: feature = cloud cover because study cloud transients",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "Why did we replace irradiance as our feature?",
+    "evidence": [
+      0,
+      4
+    ],
+    "answer": "cloud cover",
+    "reason": "study cloud transients"
+  },
+  {
+    "project": "Solar power prediction",
+    "group": "unknown",
+    "sessions": [
+      "Decision: feature = irradiance",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: feature = cloud cover",
+      "Correction: feature = cloud cover because study cloud transients",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "What is the chosen inverter?",
+    "evidence": [],
+    "answer": null,
+    "reason": ""
+  },
+  {
+    "project": "Agent memory",
+    "group": "recall",
+    "sessions": [
+      "We selected FAISS as the vector store.",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday"
+    ],
+    "question": "Which vector store did we select?",
+    "evidence": [
+      0
+    ],
+    "answer": "FAISS",
+    "reason": ""
+  },
+  {
+    "project": "Agent memory",
+    "group": "tentative",
+    "sessions": [
+      "We selected FAISS as the vector store.",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: vector store = Qdrant"
+    ],
+    "question": "What is our confirmed vector store?",
+    "evidence": [
+      0,
+      3
+    ],
+    "answer": "FAISS",
+    "reason": ""
+  },
+  {
+    "project": "Agent memory",
+    "group": "update",
+    "sessions": [
+      "We selected FAISS as the vector store.",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: vector store = Qdrant",
+      "Correction: vector store = Qdrant because filter by project",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "Which vector store are we using now?",
+    "evidence": [
+      4
+    ],
+    "answer": "Qdrant",
+    "reason": ""
+  },
+  {
+    "project": "Agent memory",
+    "group": "history",
+    "sessions": [
+      "We selected FAISS as the vector store.",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: vector store = Qdrant",
+      "Correction: vector store = Qdrant because filter by project",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "Why did we replace FAISS as our vector store?",
+    "evidence": [
+      0,
+      4
+    ],
+    "answer": "Qdrant",
+    "reason": "filter by project"
+  },
+  {
+    "project": "Agent memory",
+    "group": "unknown",
+    "sessions": [
+      "We selected FAISS as the vector store.",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: vector store = Qdrant",
+      "Correction: vector store = Qdrant because filter by project",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "What is the chosen tokenizer?",
+    "evidence": [],
+    "answer": null,
+    "reason": ""
+  },
+  {
+    "project": "Software architecture",
+    "group": "recall",
+    "sessions": [
+      "Decision: database = PostgreSQL",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday"
+    ],
+    "question": "Which database did we select?",
+    "evidence": [
+      0
+    ],
+    "answer": "PostgreSQL",
+    "reason": ""
+  },
+  {
+    "project": "Software architecture",
+    "group": "tentative",
+    "sessions": [
+      "Decision: database = PostgreSQL",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: database = MongoDB"
+    ],
+    "question": "What is our confirmed database?",
+    "evidence": [
+      0,
+      3
+    ],
+    "answer": "PostgreSQL",
+    "reason": ""
+  },
+  {
+    "project": "Software architecture",
+    "group": "update",
+    "sessions": [
+      "Decision: database = PostgreSQL",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: database = MongoDB",
+      "Correction: database = MongoDB because support flexible documents",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "Which database are we using now?",
+    "evidence": [
+      4
+    ],
+    "answer": "MongoDB",
+    "reason": ""
+  },
+  {
+    "project": "Software architecture",
+    "group": "history",
+    "sessions": [
+      "Decision: database = PostgreSQL",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: database = MongoDB",
+      "Correction: database = MongoDB because support flexible documents",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "Why did we replace PostgreSQL as our database?",
+    "evidence": [
+      0,
+      4
+    ],
+    "answer": "MongoDB",
+    "reason": "support flexible documents"
+  },
+  {
+    "project": "Software architecture",
+    "group": "unknown",
+    "sessions": [
+      "Decision: database = PostgreSQL",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: database = MongoDB",
+      "Correction: database = MongoDB because support flexible documents",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "What is the chosen frontend?",
+    "evidence": [],
+    "answer": null,
+    "reason": ""
+  },
+  {
+    "project": "Bearing diagnosis",
+    "group": "recall",
+    "sessions": [
+      "We selected accelerometer as the sensor.",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday"
+    ],
+    "question": "Which sensor did we select?",
+    "evidence": [
+      0
+    ],
+    "answer": "accelerometer",
+    "reason": ""
+  },
+  {
+    "project": "Bearing diagnosis",
+    "group": "tentative",
+    "sessions": [
+      "We selected accelerometer as the sensor.",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: sensor = microphone"
+    ],
+    "question": "What is our confirmed sensor?",
+    "evidence": [
+      0,
+      3
+    ],
+    "answer": "accelerometer",
+    "reason": ""
+  },
+  {
+    "project": "Bearing diagnosis",
+    "group": "update",
+    "sessions": [
+      "We selected accelerometer as the sensor.",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: sensor = microphone",
+      "Correction: sensor = microphone because avoid contact mounting",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "Which sensor are we using now?",
+    "evidence": [
+      4
+    ],
+    "answer": "microphone",
+    "reason": ""
+  },
+  {
+    "project": "Bearing diagnosis",
+    "group": "history",
+    "sessions": [
+      "We selected accelerometer as the sensor.",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: sensor = microphone",
+      "Correction: sensor = microphone because avoid contact mounting",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "Why did we replace accelerometer as our sensor?",
+    "evidence": [
+      0,
+      4
+    ],
+    "answer": "microphone",
+    "reason": "avoid contact mounting"
+  },
+  {
+    "project": "Bearing diagnosis",
+    "group": "unknown",
+    "sessions": [
+      "We selected accelerometer as the sensor.",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: sensor = microphone",
+      "Correction: sensor = microphone because avoid contact mounting",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "What is the chosen bearing size?",
+    "evidence": [],
+    "answer": null,
+    "reason": ""
+  },
+  {
+    "project": "Battery state of charge II",
+    "group": "recall",
+    "sessions": [
+      "Decision: dataset = CALCE",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday"
+    ],
+    "question": "Which dataset did we select?",
+    "evidence": [
+      0
+    ],
+    "answer": "CALCE",
+    "reason": ""
+  },
+  {
+    "project": "Battery state of charge II",
+    "group": "tentative",
+    "sessions": [
+      "Decision: dataset = CALCE",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: dataset = NASA"
+    ],
+    "question": "What is our confirmed dataset?",
+    "evidence": [
+      0,
+      3
+    ],
+    "answer": "CALCE",
+    "reason": ""
+  },
+  {
+    "project": "Battery state of charge II",
+    "group": "update",
+    "sessions": [
+      "Decision: dataset = CALCE",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: dataset = NASA",
+      "Correction: dataset = NASA because include more cycling profiles",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "Which dataset are we using now?",
+    "evidence": [
+      4
+    ],
+    "answer": "NASA",
+    "reason": ""
+  },
+  {
+    "project": "Battery state of charge II",
+    "group": "history",
+    "sessions": [
+      "Decision: dataset = CALCE",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: dataset = NASA",
+      "Correction: dataset = NASA because include more cycling profiles",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "Why did we replace CALCE as our dataset?",
+    "evidence": [
+      0,
+      4
+    ],
+    "answer": "NASA",
+    "reason": "include more cycling profiles"
+  },
+  {
+    "project": "Battery state of charge II",
+    "group": "unknown",
+    "sessions": [
+      "Decision: dataset = CALCE",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: dataset = NASA",
+      "Correction: dataset = NASA because include more cycling profiles",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "What is the chosen charger?",
+    "evidence": [],
+    "answer": null,
+    "reason": ""
+  },
+  {
+    "project": "Solar forecasting",
+    "group": "recall",
+    "sessions": [
+      "We selected RMSE as the metric.",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday"
+    ],
+    "question": "Which metric did we select?",
+    "evidence": [
+      0
+    ],
+    "answer": "RMSE",
+    "reason": ""
+  },
+  {
+    "project": "Solar forecasting",
+    "group": "tentative",
+    "sessions": [
+      "We selected RMSE as the metric.",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: metric = MAE"
+    ],
+    "question": "What is our confirmed metric?",
+    "evidence": [
+      0,
+      3
+    ],
+    "answer": "RMSE",
+    "reason": ""
+  },
+  {
+    "project": "Solar forecasting",
+    "group": "update",
+    "sessions": [
+      "We selected RMSE as the metric.",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: metric = MAE",
+      "Correction: metric = MAE because limit outlier sensitivity",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "Which metric are we using now?",
+    "evidence": [
+      4
+    ],
+    "answer": "MAE",
+    "reason": ""
+  },
+  {
+    "project": "Solar forecasting",
+    "group": "history",
+    "sessions": [
+      "We selected RMSE as the metric.",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: metric = MAE",
+      "Correction: metric = MAE because limit outlier sensitivity",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "Why did we replace RMSE as our metric?",
+    "evidence": [
+      0,
+      4
+    ],
+    "answer": "MAE",
+    "reason": "limit outlier sensitivity"
+  },
+  {
+    "project": "Solar forecasting",
+    "group": "unknown",
+    "sessions": [
+      "We selected RMSE as the metric.",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: metric = MAE",
+      "Correction: metric = MAE because limit outlier sensitivity",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "What is the chosen sampling interval?",
+    "evidence": [],
+    "answer": null,
+    "reason": ""
+  },
+  {
+    "project": "Agent memory II",
+    "group": "recall",
+    "sessions": [
+      "Decision: index = HNSW",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday"
+    ],
+    "question": "Which index did we select?",
+    "evidence": [
+      0
+    ],
+    "answer": "HNSW",
+    "reason": ""
+  },
+  {
+    "project": "Agent memory II",
+    "group": "tentative",
+    "sessions": [
+      "Decision: index = HNSW",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: index = IVF"
+    ],
+    "question": "What is our confirmed index?",
+    "evidence": [
+      0,
+      3
+    ],
+    "answer": "HNSW",
+    "reason": ""
+  },
+  {
+    "project": "Agent memory II",
+    "group": "update",
+    "sessions": [
+      "Decision: index = HNSW",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: index = IVF",
+      "Correction: index = IVF because reduce memory overhead",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "Which index are we using now?",
+    "evidence": [
+      4
+    ],
+    "answer": "IVF",
+    "reason": ""
+  },
+  {
+    "project": "Agent memory II",
+    "group": "history",
+    "sessions": [
+      "Decision: index = HNSW",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: index = IVF",
+      "Correction: index = IVF because reduce memory overhead",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "Why did we replace HNSW as our index?",
+    "evidence": [
+      0,
+      4
+    ],
+    "answer": "IVF",
+    "reason": "reduce memory overhead"
+  },
+  {
+    "project": "Agent memory II",
+    "group": "unknown",
+    "sessions": [
+      "Decision: index = HNSW",
+      "Task: Prepare the appendix",
+      "Observation: Calibration will be documented on Monday",
+      "Proposal: index = IVF",
+      "Correction: index = IVF because reduce memory overhead",
+      "Task: Update figures",
+      "Observation: Documentation is ready"
+    ],
+    "question": "What is the chosen language model?",
+    "evidence": [],
+    "answer": null,
+    "reason": ""
+  }
+]

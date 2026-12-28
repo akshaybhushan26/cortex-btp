@@ -1,0 +1,74 @@
+*{box-sizing:border-box}
+:root{--ink:#193c38;--line:#dadfd7;--paper:#faf9f5;--accent:#b4482b}
+body{margin:0;display:grid;grid-template-columns:245px 1fr;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui;overflow-wrap:anywhere}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:white}
+button,select,summary{cursor:pointer}
+button{background:var(--ink);color:white;border:0;font-weight:550}
+button:hover,summary:hover{opacity:.78}
+button:disabled{opacity:.45;cursor:default}
+aside{background:#163834;color:#faf9f5;padding:26px 18px;display:flex;flex-direction:column;gap:14px;height:100dvh}
+header{display:flex;align-items:center;gap:11px;font:32px Georgia;margin:0 0 30px}
+svg,em{color:#ed926a}
+aside select,aside button{background:#284943;border-color:#45635d;width:100%;text-align:left}
+#add,#cancel{background:none;color:inherit;width:auto;font-size:21px;padding:0 6px}
+#newchat{background:#f1e8d6;color:var(--ink);text-align:center;margin-bottom:18px}
+small,footer{font:bold 11px/1.6 system-ui;letter-spacing:1.3px;text-transform:uppercase;color:#526c65}
+aside small,footer{color:#b6cec2}
+nav{overflow:auto;flex:1}
+nav button{background:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;font-weight:400}
+.selected,nav button:hover{background:#31534d}
+main,article,#workspace,.columns,.bar h2{min-width:0}
+#welcome{max-width:680px;margin:20vh auto;padding:30px}
+h1,h2,h3{font:normal 26px/1.12 Georgia;margin:0}
+h1{font-size:clamp(36px,5vw,74px);letter-spacing:-.045em;margin:20px 0}
+em{color:var(--accent)}
+p{margin:8px 0 15px;white-space:pre-wrap}
+#welcome p,.empty p,#panel p{color:#50655e}
+#welcome p{font-size:18px;max-width:480px;margin-bottom:34px}
+#create,#record,#submit,#ask button{background:var(--accent)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bar{height:84px;border-bottom:1px solid var(--line);padding:0 3vw}
+.bar h2{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#record{flex:none}
+.columns{display:grid;grid-template-columns:1fr min(29vw,350px);height:calc(100dvh - 84px)}
+article{padding:0 3vw;display:flex;flex-direction:column;min-height:0}
+#messages,#panel{overflow:auto;min-width:0}
+#messages{flex:1;padding:25px 4px}
+.empty{margin:10vh auto 0;max-width:560px}
+.empty h1{font-size:clamp(32px,3vw,52px)}
+.chip{background:white;color:var(--ink);border:1px solid var(--line);font-size:14px;margin:5px 7px 0 0}
+.user,.assistant{padding:16px;margin-bottom:15px;border-radius:14px}
+.user{background:#e7eee8;margin-left:10%}
+.assistant small,.card small,.link{color:var(--accent)}
+#ask{background:white;display:flex;align-items:center;border:1px solid #abbab2;border-radius:16px;padding:10px;box-shadow:0 4px 18px #183d3610}
+#ask textarea{flex:1;min-width:0;border:0;resize:none}
+.hint{text-align:center;font-size:12px;color:#526c65}
+#panel{padding:26px 20px;background:#f2f1eb;border-left:1px solid var(--line)}
+#panel h2{font-size:22px;margin-bottom:20px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;font-size:14px}
+h3{font-size:23px;margin-top:8px}
+.link{padding:3px 12px 3px 0;background:none;font-size:13px}
+details{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
+details strong{display:block;margin-top:14px}
+details p{margin-bottom:0}
+dialog{border:0;border-radius:20px;color:inherit;padding:28px;width:min(460px,94vw)}
+dialog::backdrop{background:#102c2977}
+label{display:block;margin-top:16px}
+label input,label textarea{display:block;width:100%;margin-top:6px}
+#submit{width:100%;margin-top:18px}
+[role=alert]{color:#98291c}
+#error:not(:empty){position:fixed;bottom:15px;left:10%;background:white;padding:14px;border:1px solid}
+@media(max-width:850px){
+body{display:block}
+aside{height:auto;padding:12px;display:grid;grid-template-columns:1fr auto;gap:8px}
+aside small,footer{display:none}
+header,#newchat{margin:0;font-size:17px}
+nav{grid-column:span 2;display:flex}
+nav button{max-width:200px;flex:none}
+.columns{display:block;height:auto}
+article{height:60dvh}
+#panel{border:0}
+#welcome,.empty{margin:0}
+.bar h2{font-size:21px}
+}
+aside select{min-width:0}

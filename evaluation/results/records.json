@@ -1,0 +1,3797 @@
+[
+  {
+    "project": "Induction motor fault detection",
+    "group": "recall",
+    "variant": "A",
+    "sources": [
+      0,
+      1,
+      2
+    ],
+    "answer": "k-NN",
+    "reason": "",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.006917,
+    "context_tokens": 24,
+    "context_bytes": 117
+  },
+  {
+    "project": "Induction motor fault detection",
+    "group": "recall",
+    "variant": "B",
+    "sources": [
+      0
+    ],
+    "answer": "k-NN",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 1.372292,
+    "context_tokens": 9,
+    "context_bytes": 36
+  },
+  {
+    "project": "Induction motor fault detection",
+    "group": "recall",
+    "variant": "C",
+    "sources": [
+      0
+    ],
+    "answer": "k-NN",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.061583,
+    "context_tokens": 9,
+    "context_bytes": 36
+  },
+  {
+    "project": "Induction motor fault detection",
+    "group": "recall",
+    "variant": "D",
+    "sources": [
+      0
+    ],
+    "answer": "k-NN",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.046625,
+    "context_tokens": 9,
+    "context_bytes": 36
+  },
+  {
+    "project": "Induction motor fault detection",
+    "group": "tentative",
+    "variant": "A",
+    "sources": [
+      1,
+      2,
+      3
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": false,
+    "precision": 0.3333333333333333,
+    "recall": 0.5,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.006542,
+    "context_tokens": 21,
+    "context_bytes": 108
+  },
+  {
+    "project": "Induction motor fault detection",
+    "group": "tentative",
+    "variant": "B",
+    "sources": [
+      0,
+      3
+    ],
+    "answer": "k-NN",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.145292,
+    "context_tokens": 14,
+    "context_bytes": 63
+  },
+  {
+    "project": "Induction motor fault detection",
+    "group": "tentative",
+    "variant": "C",
+    "sources": [
+      3
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": false,
+    "precision": 1.0,
+    "recall": 0.5,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.089166,
+    "context_tokens": 5,
+    "context_bytes": 27
+  },
+  {
+    "project": "Induction motor fault detection",
+    "group": "tentative",
+    "variant": "D",
+    "sources": [
+      0,
+      3
+    ],
+    "answer": "k-NN",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.059208,
+    "context_tokens": 14,
+    "context_bytes": 63
+  },
+  {
+    "project": "Induction motor fault detection",
+    "group": "update",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": "SVM",
+    "reason": "test a margin-based classifier",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.004875,
+    "context_tokens": 23,
+    "context_bytes": 125
+  },
+  {
+    "project": "Induction motor fault detection",
+    "group": "update",
+    "variant": "B",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "SVM",
+    "reason": "test a margin-based classifier",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.149042,
+    "context_tokens": 26,
+    "context_bytes": 131
+  },
+  {
+    "project": "Induction motor fault detection",
+    "group": "update",
+    "variant": "C",
+    "sources": [
+      3,
+      4
+    ],
+    "answer": "SVM",
+    "reason": "test a margin-based classifier",
+    "correct": true,
+    "precision": 0.5,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.070917,
+    "context_tokens": 17,
+    "context_bytes": 95
+  },
+  {
+    "project": "Induction motor fault detection",
+    "group": "update",
+    "variant": "D",
+    "sources": [
+      3,
+      4
+    ],
+    "answer": "SVM",
+    "reason": "test a margin-based classifier",
+    "correct": true,
+    "precision": 0.5,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.074375,
+    "context_tokens": 17,
+    "context_bytes": 95
+  },
+  {
+    "project": "Induction motor fault detection",
+    "group": "history",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": "SVM",
+    "reason": "test a margin-based classifier",
+    "correct": false,
+    "precision": 0.3333333333333333,
+    "recall": 0.5,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.003375,
+    "context_tokens": 23,
+    "context_bytes": 125
+  },
+  {
+    "project": "Induction motor fault detection",
+    "group": "history",
+    "variant": "B",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "SVM",
+    "reason": "test a margin-based classifier",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.113459,
+    "context_tokens": 26,
+    "context_bytes": 131
+  },
+  {
+    "project": "Induction motor fault detection",
+    "group": "history",
+    "variant": "C",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "SVM",
+    "reason": "test a margin-based classifier",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.049083,
+    "context_tokens": 26,
+    "context_bytes": 131
+  },
+  {
+    "project": "Induction motor fault detection",
+    "group": "history",
+    "variant": "D",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "SVM",
+    "reason": "test a margin-based classifier",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.0615,
+    "context_tokens": 26,
+    "context_bytes": 131
+  },
+  {
+    "project": "Induction motor fault detection",
+    "group": "unknown",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": 0.0,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.004208,
+    "context_tokens": 23,
+    "context_bytes": 125
+  },
+  {
+    "project": "Induction motor fault detection",
+    "group": "unknown",
+    "variant": "B",
+    "sources": [
+      0,
+      1,
+      6
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": 0.0,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.145917,
+    "context_tokens": 21,
+    "context_bytes": 99
+  },
+  {
+    "project": "Induction motor fault detection",
+    "group": "unknown",
+    "variant": "C",
+    "sources": [],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": null,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.075417,
+    "context_tokens": 0,
+    "context_bytes": 0
+  },
+  {
+    "project": "Induction motor fault detection",
+    "group": "unknown",
+    "variant": "D",
+    "sources": [],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": null,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.105542,
+    "context_tokens": 0,
+    "context_bytes": 0
+  },
+  {
+    "project": "Battery state of charge",
+    "group": "recall",
+    "variant": "A",
+    "sources": [
+      0,
+      1,
+      2
+    ],
+    "answer": "EKF",
+    "reason": "",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.004417,
+    "context_tokens": 22,
+    "context_bytes": 107
+  },
+  {
+    "project": "Battery state of charge",
+    "group": "recall",
+    "variant": "B",
+    "sources": [
+      0
+    ],
+    "answer": "EKF",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.1175,
+    "context_tokens": 6,
+    "context_bytes": 26
+  },
+  {
+    "project": "Battery state of charge",
+    "group": "recall",
+    "variant": "C",
+    "sources": [
+      0
+    ],
+    "answer": "EKF",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.047792,
+    "context_tokens": 6,
+    "context_bytes": 26
+  },
+  {
+    "project": "Battery state of charge",
+    "group": "recall",
+    "variant": "D",
+    "sources": [
+      0
+    ],
+    "answer": "EKF",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.046791,
+    "context_tokens": 6,
+    "context_bytes": 26
+  },
+  {
+    "project": "Battery state of charge",
+    "group": "tentative",
+    "variant": "A",
+    "sources": [
+      1,
+      2,
+      3
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": false,
+    "precision": 0.3333333333333333,
+    "recall": 0.5,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.003625,
+    "context_tokens": 22,
+    "context_bytes": 107
+  },
+  {
+    "project": "Battery state of charge",
+    "group": "tentative",
+    "variant": "B",
+    "sources": [
+      0,
+      3
+    ],
+    "answer": "EKF",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.096041,
+    "context_tokens": 13,
+    "context_bytes": 52
+  },
+  {
+    "project": "Battery state of charge",
+    "group": "tentative",
+    "variant": "C",
+    "sources": [
+      3
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": false,
+    "precision": 1.0,
+    "recall": 0.5,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.056584,
+    "context_tokens": 6,
+    "context_bytes": 26
+  },
+  {
+    "project": "Battery state of charge",
+    "group": "tentative",
+    "variant": "D",
+    "sources": [
+      0,
+      3
+    ],
+    "answer": "EKF",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.045791,
+    "context_tokens": 13,
+    "context_bytes": 52
+  },
+  {
+    "project": "Battery state of charge",
+    "group": "update",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": "UKF",
+    "reason": "propagate nonlinear uncertainty",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.004542,
+    "context_tokens": 22,
+    "context_bytes": 125
+  },
+  {
+    "project": "Battery state of charge",
+    "group": "update",
+    "variant": "B",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "UKF",
+    "reason": "propagate nonlinear uncertainty",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.137917,
+    "context_tokens": 24,
+    "context_bytes": 120
+  },
+  {
+    "project": "Battery state of charge",
+    "group": "update",
+    "variant": "C",
+    "sources": [
+      3,
+      4
+    ],
+    "answer": "UKF",
+    "reason": "propagate nonlinear uncertainty",
+    "correct": true,
+    "precision": 0.5,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.124292,
+    "context_tokens": 17,
+    "context_bytes": 94
+  },
+  {
+    "project": "Battery state of charge",
+    "group": "update",
+    "variant": "D",
+    "sources": [
+      3,
+      4
+    ],
+    "answer": "UKF",
+    "reason": "propagate nonlinear uncertainty",
+    "correct": true,
+    "precision": 0.5,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.093958,
+    "context_tokens": 17,
+    "context_bytes": 94
+  },
+  {
+    "project": "Battery state of charge",
+    "group": "history",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": "UKF",
+    "reason": "propagate nonlinear uncertainty",
+    "correct": false,
+    "precision": 0.3333333333333333,
+    "recall": 0.5,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.004834,
+    "context_tokens": 22,
+    "context_bytes": 125
+  },
+  {
+    "project": "Battery state of charge",
+    "group": "history",
+    "variant": "B",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "UKF",
+    "reason": "propagate nonlinear uncertainty",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.159583,
+    "context_tokens": 24,
+    "context_bytes": 120
+  },
+  {
+    "project": "Battery state of charge",
+    "group": "history",
+    "variant": "C",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "UKF",
+    "reason": "propagate nonlinear uncertainty",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.045667,
+    "context_tokens": 24,
+    "context_bytes": 120
+  },
+  {
+    "project": "Battery state of charge",
+    "group": "history",
+    "variant": "D",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "UKF",
+    "reason": "propagate nonlinear uncertainty",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.049625,
+    "context_tokens": 24,
+    "context_bytes": 120
+  },
+  {
+    "project": "Battery state of charge",
+    "group": "unknown",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": 0.0,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.002958,
+    "context_tokens": 22,
+    "context_bytes": 125
+  },
+  {
+    "project": "Battery state of charge",
+    "group": "unknown",
+    "variant": "B",
+    "sources": [
+      1,
+      6
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": 0.0,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.093792,
+    "context_tokens": 12,
+    "context_bytes": 63
+  },
+  {
+    "project": "Battery state of charge",
+    "group": "unknown",
+    "variant": "C",
+    "sources": [],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": null,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.048917,
+    "context_tokens": 0,
+    "context_bytes": 0
+  },
+  {
+    "project": "Battery state of charge",
+    "group": "unknown",
+    "variant": "D",
+    "sources": [],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": null,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.050458,
+    "context_tokens": 0,
+    "context_bytes": 0
+  },
+  {
+    "project": "Load forecasting",
+    "group": "recall",
+    "variant": "A",
+    "sources": [
+      0,
+      1,
+      2
+    ],
+    "answer": "24 hours",
+    "reason": "",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.003084,
+    "context_tokens": 24,
+    "context_bytes": 118
+  },
+  {
+    "project": "Load forecasting",
+    "group": "recall",
+    "variant": "B",
+    "sources": [
+      0
+    ],
+    "answer": "24 hours",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.066666,
+    "context_tokens": 9,
+    "context_bytes": 37
+  },
+  {
+    "project": "Load forecasting",
+    "group": "recall",
+    "variant": "C",
+    "sources": [
+      0
+    ],
+    "answer": "24 hours",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.045083,
+    "context_tokens": 9,
+    "context_bytes": 37
+  },
+  {
+    "project": "Load forecasting",
+    "group": "recall",
+    "variant": "D",
+    "sources": [
+      0
+    ],
+    "answer": "24 hours",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.039916,
+    "context_tokens": 9,
+    "context_bytes": 37
+  },
+  {
+    "project": "Load forecasting",
+    "group": "tentative",
+    "variant": "A",
+    "sources": [
+      1,
+      2,
+      3
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": false,
+    "precision": 0.3333333333333333,
+    "recall": 0.5,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.003375,
+    "context_tokens": 23,
+    "context_bytes": 110
+  },
+  {
+    "project": "Load forecasting",
+    "group": "tentative",
+    "variant": "B",
+    "sources": [
+      0,
+      3
+    ],
+    "answer": "24 hours",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.069375,
+    "context_tokens": 16,
+    "context_bytes": 66
+  },
+  {
+    "project": "Load forecasting",
+    "group": "tentative",
+    "variant": "C",
+    "sources": [
+      3
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": false,
+    "precision": 1.0,
+    "recall": 0.5,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.055917,
+    "context_tokens": 7,
+    "context_bytes": 29
+  },
+  {
+    "project": "Load forecasting",
+    "group": "tentative",
+    "variant": "D",
+    "sources": [
+      0,
+      3
+    ],
+    "answer": "24 hours",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.046,
+    "context_tokens": 16,
+    "context_bytes": 66
+  },
+  {
+    "project": "Load forecasting",
+    "group": "update",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": "48 hours",
+    "reason": "support day-ahead bids",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.002875,
+    "context_tokens": 24,
+    "context_bytes": 119
+  },
+  {
+    "project": "Load forecasting",
+    "group": "update",
+    "variant": "B",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "48 hours",
+    "reason": "support day-ahead bids",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.090833,
+    "context_tokens": 29,
+    "context_bytes": 128
+  },
+  {
+    "project": "Load forecasting",
+    "group": "update",
+    "variant": "C",
+    "sources": [
+      3,
+      4
+    ],
+    "answer": "48 hours",
+    "reason": "support day-ahead bids",
+    "correct": true,
+    "precision": 0.5,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.065708,
+    "context_tokens": 20,
+    "context_bytes": 91
+  },
+  {
+    "project": "Load forecasting",
+    "group": "update",
+    "variant": "D",
+    "sources": [
+      3,
+      4
+    ],
+    "answer": "48 hours",
+    "reason": "support day-ahead bids",
+    "correct": true,
+    "precision": 0.5,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.099625,
+    "context_tokens": 20,
+    "context_bytes": 91
+  },
+  {
+    "project": "Load forecasting",
+    "group": "history",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": "48 hours",
+    "reason": "support day-ahead bids",
+    "correct": false,
+    "precision": 0.3333333333333333,
+    "recall": 0.5,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.004167,
+    "context_tokens": 24,
+    "context_bytes": 119
+  },
+  {
+    "project": "Load forecasting",
+    "group": "history",
+    "variant": "B",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "48 hours",
+    "reason": "support day-ahead bids",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.136208,
+    "context_tokens": 29,
+    "context_bytes": 128
+  },
+  {
+    "project": "Load forecasting",
+    "group": "history",
+    "variant": "C",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "48 hours",
+    "reason": "support day-ahead bids",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.049917,
+    "context_tokens": 29,
+    "context_bytes": 128
+  },
+  {
+    "project": "Load forecasting",
+    "group": "history",
+    "variant": "D",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "48 hours",
+    "reason": "support day-ahead bids",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.044791,
+    "context_tokens": 29,
+    "context_bytes": 128
+  },
+  {
+    "project": "Load forecasting",
+    "group": "unknown",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": 0.0,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.002666,
+    "context_tokens": 24,
+    "context_bytes": 119
+  },
+  {
+    "project": "Load forecasting",
+    "group": "unknown",
+    "variant": "B",
+    "sources": [
+      0,
+      1,
+      6
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": 0.0,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.087375,
+    "context_tokens": 21,
+    "context_bytes": 100
+  },
+  {
+    "project": "Load forecasting",
+    "group": "unknown",
+    "variant": "C",
+    "sources": [],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": null,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.038875,
+    "context_tokens": 0,
+    "context_bytes": 0
+  },
+  {
+    "project": "Load forecasting",
+    "group": "unknown",
+    "variant": "D",
+    "sources": [],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": null,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.040541,
+    "context_tokens": 0,
+    "context_bytes": 0
+  },
+  {
+    "project": "Solar power prediction",
+    "group": "recall",
+    "variant": "A",
+    "sources": [
+      0,
+      1,
+      2
+    ],
+    "answer": "irradiance",
+    "reason": "",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.002542,
+    "context_tokens": 22,
+    "context_bytes": 112
+  },
+  {
+    "project": "Solar power prediction",
+    "group": "recall",
+    "variant": "B",
+    "sources": [
+      0
+    ],
+    "answer": "irradiance",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.051917,
+    "context_tokens": 6,
+    "context_bytes": 31
+  },
+  {
+    "project": "Solar power prediction",
+    "group": "recall",
+    "variant": "C",
+    "sources": [
+      0
+    ],
+    "answer": "irradiance",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.036667,
+    "context_tokens": 6,
+    "context_bytes": 31
+  },
+  {
+    "project": "Solar power prediction",
+    "group": "recall",
+    "variant": "D",
+    "sources": [
+      0
+    ],
+    "answer": "irradiance",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.033209,
+    "context_tokens": 6,
+    "context_bytes": 31
+  },
+  {
+    "project": "Solar power prediction",
+    "group": "tentative",
+    "variant": "A",
+    "sources": [
+      1,
+      2,
+      3
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": false,
+    "precision": 0.3333333333333333,
+    "recall": 0.5,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.002792,
+    "context_tokens": 22,
+    "context_bytes": 113
+  },
+  {
+    "project": "Solar power prediction",
+    "group": "tentative",
+    "variant": "B",
+    "sources": [
+      0,
+      3
+    ],
+    "answer": "irradiance",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.052458,
+    "context_tokens": 13,
+    "context_bytes": 63
+  },
+  {
+    "project": "Solar power prediction",
+    "group": "tentative",
+    "variant": "C",
+    "sources": [
+      3
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": false,
+    "precision": 1.0,
+    "recall": 0.5,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.046792,
+    "context_tokens": 6,
+    "context_bytes": 32
+  },
+  {
+    "project": "Solar power prediction",
+    "group": "tentative",
+    "variant": "D",
+    "sources": [
+      0,
+      3
+    ],
+    "answer": "irradiance",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.039458,
+    "context_tokens": 13,
+    "context_bytes": 63
+  },
+  {
+    "project": "Solar power prediction",
+    "group": "update",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": "cloud cover",
+    "reason": "study cloud transients",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.002375,
+    "context_tokens": 23,
+    "context_bytes": 122
+  },
+  {
+    "project": "Solar power prediction",
+    "group": "update",
+    "variant": "B",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "cloud cover",
+    "reason": "study cloud transients",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.070917,
+    "context_tokens": 25,
+    "context_bytes": 128
+  },
+  {
+    "project": "Solar power prediction",
+    "group": "update",
+    "variant": "C",
+    "sources": [
+      3,
+      4
+    ],
+    "answer": "cloud cover",
+    "reason": "study cloud transients",
+    "correct": true,
+    "precision": 0.5,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.058166,
+    "context_tokens": 18,
+    "context_bytes": 97
+  },
+  {
+    "project": "Solar power prediction",
+    "group": "update",
+    "variant": "D",
+    "sources": [
+      3,
+      4
+    ],
+    "answer": "cloud cover",
+    "reason": "study cloud transients",
+    "correct": true,
+    "precision": 0.5,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.057417,
+    "context_tokens": 18,
+    "context_bytes": 97
+  },
+  {
+    "project": "Solar power prediction",
+    "group": "history",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": "cloud cover",
+    "reason": "study cloud transients",
+    "correct": false,
+    "precision": 0.3333333333333333,
+    "recall": 0.5,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.002375,
+    "context_tokens": 23,
+    "context_bytes": 122
+  },
+  {
+    "project": "Solar power prediction",
+    "group": "history",
+    "variant": "B",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "cloud cover",
+    "reason": "study cloud transients",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.068417,
+    "context_tokens": 25,
+    "context_bytes": 128
+  },
+  {
+    "project": "Solar power prediction",
+    "group": "history",
+    "variant": "C",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "cloud cover",
+    "reason": "study cloud transients",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.037458,
+    "context_tokens": 25,
+    "context_bytes": 128
+  },
+  {
+    "project": "Solar power prediction",
+    "group": "history",
+    "variant": "D",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "cloud cover",
+    "reason": "study cloud transients",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.035958,
+    "context_tokens": 25,
+    "context_bytes": 128
+  },
+  {
+    "project": "Solar power prediction",
+    "group": "unknown",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": 0.0,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.001875,
+    "context_tokens": 23,
+    "context_bytes": 122
+  },
+  {
+    "project": "Solar power prediction",
+    "group": "unknown",
+    "variant": "B",
+    "sources": [
+      1,
+      6
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": 0.0,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.055666,
+    "context_tokens": 12,
+    "context_bytes": 63
+  },
+  {
+    "project": "Solar power prediction",
+    "group": "unknown",
+    "variant": "C",
+    "sources": [],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": null,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.032875,
+    "context_tokens": 0,
+    "context_bytes": 0
+  },
+  {
+    "project": "Solar power prediction",
+    "group": "unknown",
+    "variant": "D",
+    "sources": [],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": null,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.03475,
+    "context_tokens": 0,
+    "context_bytes": 0
+  },
+  {
+    "project": "Agent memory",
+    "group": "recall",
+    "variant": "A",
+    "sources": [
+      0,
+      1,
+      2
+    ],
+    "answer": "FAISS",
+    "reason": "",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.00175,
+    "context_tokens": 24,
+    "context_bytes": 120
+  },
+  {
+    "project": "Agent memory",
+    "group": "recall",
+    "variant": "B",
+    "sources": [
+      0
+    ],
+    "answer": "FAISS",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.040417,
+    "context_tokens": 9,
+    "context_bytes": 39
+  },
+  {
+    "project": "Agent memory",
+    "group": "recall",
+    "variant": "C",
+    "sources": [
+      0
+    ],
+    "answer": "FAISS",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.034208,
+    "context_tokens": 9,
+    "context_bytes": 39
+  },
+  {
+    "project": "Agent memory",
+    "group": "recall",
+    "variant": "D",
+    "sources": [
+      0
+    ],
+    "answer": "FAISS",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.030958,
+    "context_tokens": 9,
+    "context_bytes": 39
+  },
+  {
+    "project": "Agent memory",
+    "group": "tentative",
+    "variant": "A",
+    "sources": [
+      1,
+      2,
+      3
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": false,
+    "precision": 0.3333333333333333,
+    "recall": 0.5,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.001917,
+    "context_tokens": 24,
+    "context_bytes": 113
+  },
+  {
+    "project": "Agent memory",
+    "group": "tentative",
+    "variant": "B",
+    "sources": [
+      0,
+      3
+    ],
+    "answer": "FAISS",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.043625,
+    "context_tokens": 17,
+    "context_bytes": 71
+  },
+  {
+    "project": "Agent memory",
+    "group": "tentative",
+    "variant": "C",
+    "sources": [
+      3
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": false,
+    "precision": 1.0,
+    "recall": 0.5,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.045458,
+    "context_tokens": 8,
+    "context_bytes": 32
+  },
+  {
+    "project": "Agent memory",
+    "group": "tentative",
+    "variant": "D",
+    "sources": [
+      0,
+      3
+    ],
+    "answer": "FAISS",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.036667,
+    "context_tokens": 17,
+    "context_bytes": 71
+  },
+  {
+    "project": "Agent memory",
+    "group": "update",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": "Qdrant",
+    "reason": "filter by project",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.001833,
+    "context_tokens": 24,
+    "context_bytes": 117
+  },
+  {
+    "project": "Agent memory",
+    "group": "update",
+    "variant": "B",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "Qdrant",
+    "reason": "filter by project",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.063125,
+    "context_tokens": 30,
+    "context_bytes": 131
+  },
+  {
+    "project": "Agent memory",
+    "group": "update",
+    "variant": "C",
+    "sources": [
+      3,
+      4
+    ],
+    "answer": "Qdrant",
+    "reason": "filter by project",
+    "correct": true,
+    "precision": 0.5,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.050042,
+    "context_tokens": 21,
+    "context_bytes": 92
+  },
+  {
+    "project": "Agent memory",
+    "group": "update",
+    "variant": "D",
+    "sources": [
+      3,
+      4
+    ],
+    "answer": "Qdrant",
+    "reason": "filter by project",
+    "correct": true,
+    "precision": 0.5,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.054084,
+    "context_tokens": 21,
+    "context_bytes": 92
+  },
+  {
+    "project": "Agent memory",
+    "group": "history",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": "Qdrant",
+    "reason": "filter by project",
+    "correct": false,
+    "precision": 0.3333333333333333,
+    "recall": 0.5,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.002042,
+    "context_tokens": 24,
+    "context_bytes": 117
+  },
+  {
+    "project": "Agent memory",
+    "group": "history",
+    "variant": "B",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "Qdrant",
+    "reason": "filter by project",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.061666,
+    "context_tokens": 30,
+    "context_bytes": 131
+  },
+  {
+    "project": "Agent memory",
+    "group": "history",
+    "variant": "C",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "Qdrant",
+    "reason": "filter by project",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.036083,
+    "context_tokens": 30,
+    "context_bytes": 131
+  },
+  {
+    "project": "Agent memory",
+    "group": "history",
+    "variant": "D",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "Qdrant",
+    "reason": "filter by project",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.039417,
+    "context_tokens": 30,
+    "context_bytes": 131
+  },
+  {
+    "project": "Agent memory",
+    "group": "unknown",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": 0.0,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.002042,
+    "context_tokens": 24,
+    "context_bytes": 117
+  },
+  {
+    "project": "Agent memory",
+    "group": "unknown",
+    "variant": "B",
+    "sources": [
+      0,
+      1,
+      6
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": 0.0,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.05775,
+    "context_tokens": 21,
+    "context_bytes": 102
+  },
+  {
+    "project": "Agent memory",
+    "group": "unknown",
+    "variant": "C",
+    "sources": [],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": null,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.034833,
+    "context_tokens": 0,
+    "context_bytes": 0
+  },
+  {
+    "project": "Agent memory",
+    "group": "unknown",
+    "variant": "D",
+    "sources": [],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": null,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.036083,
+    "context_tokens": 0,
+    "context_bytes": 0
+  },
+  {
+    "project": "Software architecture",
+    "group": "recall",
+    "variant": "A",
+    "sources": [
+      0,
+      1,
+      2
+    ],
+    "answer": "PostgreSQL",
+    "reason": "",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.001833,
+    "context_tokens": 21,
+    "context_bytes": 113
+  },
+  {
+    "project": "Software architecture",
+    "group": "recall",
+    "variant": "B",
+    "sources": [
+      0
+    ],
+    "answer": "PostgreSQL",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.036458,
+    "context_tokens": 5,
+    "context_bytes": 32
+  },
+  {
+    "project": "Software architecture",
+    "group": "recall",
+    "variant": "C",
+    "sources": [
+      0
+    ],
+    "answer": "PostgreSQL",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.030291,
+    "context_tokens": 5,
+    "context_bytes": 32
+  },
+  {
+    "project": "Software architecture",
+    "group": "recall",
+    "variant": "D",
+    "sources": [
+      0
+    ],
+    "answer": "PostgreSQL",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.028041,
+    "context_tokens": 5,
+    "context_bytes": 32
+  },
+  {
+    "project": "Software architecture",
+    "group": "tentative",
+    "variant": "A",
+    "sources": [
+      1,
+      2,
+      3
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": false,
+    "precision": 0.3333333333333333,
+    "recall": 0.5,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.002041,
+    "context_tokens": 21,
+    "context_bytes": 110
+  },
+  {
+    "project": "Software architecture",
+    "group": "tentative",
+    "variant": "B",
+    "sources": [
+      0,
+      3
+    ],
+    "answer": "PostgreSQL",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.04125,
+    "context_tokens": 11,
+    "context_bytes": 61
+  },
+  {
+    "project": "Software architecture",
+    "group": "tentative",
+    "variant": "C",
+    "sources": [
+      3
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": false,
+    "precision": 1.0,
+    "recall": 0.5,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.039625,
+    "context_tokens": 5,
+    "context_bytes": 29
+  },
+  {
+    "project": "Software architecture",
+    "group": "tentative",
+    "variant": "D",
+    "sources": [
+      0,
+      3
+    ],
+    "answer": "PostgreSQL",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.030834,
+    "context_tokens": 11,
+    "context_bytes": 61
+  },
+  {
+    "project": "Software architecture",
+    "group": "update",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": "MongoDB",
+    "reason": "support flexible documents",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.001667,
+    "context_tokens": 21,
+    "context_bytes": 123
+  },
+  {
+    "project": "Software architecture",
+    "group": "update",
+    "variant": "B",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "MongoDB",
+    "reason": "support flexible documents",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.050042,
+    "context_tokens": 21,
+    "context_bytes": 127
+  },
+  {
+    "project": "Software architecture",
+    "group": "update",
+    "variant": "C",
+    "sources": [
+      3,
+      4
+    ],
+    "answer": "MongoDB",
+    "reason": "support flexible documents",
+    "correct": true,
+    "precision": 0.5,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.042667,
+    "context_tokens": 15,
+    "context_bytes": 95
+  },
+  {
+    "project": "Software architecture",
+    "group": "update",
+    "variant": "D",
+    "sources": [
+      3,
+      4
+    ],
+    "answer": "MongoDB",
+    "reason": "support flexible documents",
+    "correct": true,
+    "precision": 0.5,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.043792,
+    "context_tokens": 15,
+    "context_bytes": 95
+  },
+  {
+    "project": "Software architecture",
+    "group": "history",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": "MongoDB",
+    "reason": "support flexible documents",
+    "correct": false,
+    "precision": 0.3333333333333333,
+    "recall": 0.5,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.001667,
+    "context_tokens": 21,
+    "context_bytes": 123
+  },
+  {
+    "project": "Software architecture",
+    "group": "history",
+    "variant": "B",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "MongoDB",
+    "reason": "support flexible documents",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.05125,
+    "context_tokens": 21,
+    "context_bytes": 127
+  },
+  {
+    "project": "Software architecture",
+    "group": "history",
+    "variant": "C",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "MongoDB",
+    "reason": "support flexible documents",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.029875,
+    "context_tokens": 21,
+    "context_bytes": 127
+  },
+  {
+    "project": "Software architecture",
+    "group": "history",
+    "variant": "D",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "MongoDB",
+    "reason": "support flexible documents",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.032042,
+    "context_tokens": 21,
+    "context_bytes": 127
+  },
+  {
+    "project": "Software architecture",
+    "group": "unknown",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": 0.0,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.001625,
+    "context_tokens": 21,
+    "context_bytes": 123
+  },
+  {
+    "project": "Software architecture",
+    "group": "unknown",
+    "variant": "B",
+    "sources": [
+      1,
+      6
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": 0.0,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.048375,
+    "context_tokens": 12,
+    "context_bytes": 63
+  },
+  {
+    "project": "Software architecture",
+    "group": "unknown",
+    "variant": "C",
+    "sources": [],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": null,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.036209,
+    "context_tokens": 0,
+    "context_bytes": 0
+  },
+  {
+    "project": "Software architecture",
+    "group": "unknown",
+    "variant": "D",
+    "sources": [],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": null,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.04025,
+    "context_tokens": 0,
+    "context_bytes": 0
+  },
+  {
+    "project": "Bearing diagnosis",
+    "group": "recall",
+    "variant": "A",
+    "sources": [
+      0,
+      1,
+      2
+    ],
+    "answer": "accelerometer",
+    "reason": "",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.001875,
+    "context_tokens": 22,
+    "context_bytes": 122
+  },
+  {
+    "project": "Bearing diagnosis",
+    "group": "recall",
+    "variant": "B",
+    "sources": [
+      0
+    ],
+    "answer": "accelerometer",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.063875,
+    "context_tokens": 7,
+    "context_bytes": 41
+  },
+  {
+    "project": "Bearing diagnosis",
+    "group": "recall",
+    "variant": "C",
+    "sources": [
+      0
+    ],
+    "answer": "accelerometer",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.026834,
+    "context_tokens": 7,
+    "context_bytes": 41
+  },
+  {
+    "project": "Bearing diagnosis",
+    "group": "recall",
+    "variant": "D",
+    "sources": [
+      0
+    ],
+    "answer": "accelerometer",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.02525,
+    "context_tokens": 7,
+    "context_bytes": 41
+  },
+  {
+    "project": "Bearing diagnosis",
+    "group": "tentative",
+    "variant": "A",
+    "sources": [
+      1,
+      2,
+      3
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": false,
+    "precision": 0.3333333333333333,
+    "recall": 0.5,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.001791,
+    "context_tokens": 21,
+    "context_bytes": 111
+  },
+  {
+    "project": "Bearing diagnosis",
+    "group": "tentative",
+    "variant": "B",
+    "sources": [
+      0,
+      3
+    ],
+    "answer": "accelerometer",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.037166,
+    "context_tokens": 12,
+    "context_bytes": 71
+  },
+  {
+    "project": "Bearing diagnosis",
+    "group": "tentative",
+    "variant": "C",
+    "sources": [
+      3
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": false,
+    "precision": 1.0,
+    "recall": 0.5,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.034417,
+    "context_tokens": 5,
+    "context_bytes": 30
+  },
+  {
+    "project": "Bearing diagnosis",
+    "group": "tentative",
+    "variant": "D",
+    "sources": [
+      0,
+      3
+    ],
+    "answer": "accelerometer",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.029167,
+    "context_tokens": 12,
+    "context_bytes": 71
+  },
+  {
+    "project": "Bearing diagnosis",
+    "group": "update",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": "microphone",
+    "reason": "avoid contact mounting",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.001583,
+    "context_tokens": 21,
+    "context_bytes": 120
+  },
+  {
+    "project": "Bearing diagnosis",
+    "group": "update",
+    "variant": "B",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "microphone",
+    "reason": "avoid contact mounting",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.051584,
+    "context_tokens": 22,
+    "context_bytes": 134
+  },
+  {
+    "project": "Bearing diagnosis",
+    "group": "update",
+    "variant": "C",
+    "sources": [
+      3,
+      4
+    ],
+    "answer": "microphone",
+    "reason": "avoid contact mounting",
+    "correct": true,
+    "precision": 0.5,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.040375,
+    "context_tokens": 15,
+    "context_bytes": 93
+  },
+  {
+    "project": "Bearing diagnosis",
+    "group": "update",
+    "variant": "D",
+    "sources": [
+      3,
+      4
+    ],
+    "answer": "microphone",
+    "reason": "avoid contact mounting",
+    "correct": true,
+    "precision": 0.5,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.040875,
+    "context_tokens": 15,
+    "context_bytes": 93
+  },
+  {
+    "project": "Bearing diagnosis",
+    "group": "history",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": "microphone",
+    "reason": "avoid contact mounting",
+    "correct": false,
+    "precision": 0.3333333333333333,
+    "recall": 0.5,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.001875,
+    "context_tokens": 21,
+    "context_bytes": 120
+  },
+  {
+    "project": "Bearing diagnosis",
+    "group": "history",
+    "variant": "B",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "microphone",
+    "reason": "avoid contact mounting",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.050709,
+    "context_tokens": 22,
+    "context_bytes": 134
+  },
+  {
+    "project": "Bearing diagnosis",
+    "group": "history",
+    "variant": "C",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "microphone",
+    "reason": "avoid contact mounting",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.027958,
+    "context_tokens": 22,
+    "context_bytes": 134
+  },
+  {
+    "project": "Bearing diagnosis",
+    "group": "history",
+    "variant": "D",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "microphone",
+    "reason": "avoid contact mounting",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.030333,
+    "context_tokens": 22,
+    "context_bytes": 134
+  },
+  {
+    "project": "Bearing diagnosis",
+    "group": "unknown",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": 0.0,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.001625,
+    "context_tokens": 21,
+    "context_bytes": 120
+  },
+  {
+    "project": "Bearing diagnosis",
+    "group": "unknown",
+    "variant": "B",
+    "sources": [
+      0,
+      1,
+      6
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": 0.0,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.046375,
+    "context_tokens": 19,
+    "context_bytes": 104
+  },
+  {
+    "project": "Bearing diagnosis",
+    "group": "unknown",
+    "variant": "C",
+    "sources": [],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": null,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.027541,
+    "context_tokens": 0,
+    "context_bytes": 0
+  },
+  {
+    "project": "Bearing diagnosis",
+    "group": "unknown",
+    "variant": "D",
+    "sources": [],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": null,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.028166,
+    "context_tokens": 0,
+    "context_bytes": 0
+  },
+  {
+    "project": "Battery state of charge II",
+    "group": "recall",
+    "variant": "A",
+    "sources": [
+      0,
+      1,
+      2
+    ],
+    "answer": "CALCE",
+    "reason": "",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.001625,
+    "context_tokens": 22,
+    "context_bytes": 107
+  },
+  {
+    "project": "Battery state of charge II",
+    "group": "recall",
+    "variant": "B",
+    "sources": [
+      0
+    ],
+    "answer": "CALCE",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.028792,
+    "context_tokens": 6,
+    "context_bytes": 26
+  },
+  {
+    "project": "Battery state of charge II",
+    "group": "recall",
+    "variant": "C",
+    "sources": [
+      0
+    ],
+    "answer": "CALCE",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.029916,
+    "context_tokens": 6,
+    "context_bytes": 26
+  },
+  {
+    "project": "Battery state of charge II",
+    "group": "recall",
+    "variant": "D",
+    "sources": [
+      0
+    ],
+    "answer": "CALCE",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.021625,
+    "context_tokens": 6,
+    "context_bytes": 26
+  },
+  {
+    "project": "Battery state of charge II",
+    "group": "tentative",
+    "variant": "A",
+    "sources": [
+      1,
+      2,
+      3
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": false,
+    "precision": 0.3333333333333333,
+    "recall": 0.5,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.00225,
+    "context_tokens": 21,
+    "context_bytes": 106
+  },
+  {
+    "project": "Battery state of charge II",
+    "group": "tentative",
+    "variant": "B",
+    "sources": [
+      0,
+      3
+    ],
+    "answer": "CALCE",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.031125,
+    "context_tokens": 12,
+    "context_bytes": 51
+  },
+  {
+    "project": "Battery state of charge II",
+    "group": "tentative",
+    "variant": "C",
+    "sources": [
+      3
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": false,
+    "precision": 1.0,
+    "recall": 0.5,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.030084,
+    "context_tokens": 5,
+    "context_bytes": 25
+  },
+  {
+    "project": "Battery state of charge II",
+    "group": "tentative",
+    "variant": "D",
+    "sources": [
+      0,
+      3
+    ],
+    "answer": "CALCE",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.026125,
+    "context_tokens": 12,
+    "context_bytes": 51
+  },
+  {
+    "project": "Battery state of charge II",
+    "group": "update",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": "NASA",
+    "reason": "include more cycling profiles",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.0015,
+    "context_tokens": 22,
+    "context_bytes": 122
+  },
+  {
+    "project": "Battery state of charge II",
+    "group": "update",
+    "variant": "B",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "NASA",
+    "reason": "include more cycling profiles",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.046041,
+    "context_tokens": 23,
+    "context_bytes": 116
+  },
+  {
+    "project": "Battery state of charge II",
+    "group": "update",
+    "variant": "C",
+    "sources": [
+      3,
+      4
+    ],
+    "answer": "NASA",
+    "reason": "include more cycling profiles",
+    "correct": true,
+    "precision": 0.5,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.035792,
+    "context_tokens": 16,
+    "context_bytes": 90
+  },
+  {
+    "project": "Battery state of charge II",
+    "group": "update",
+    "variant": "D",
+    "sources": [
+      3,
+      4
+    ],
+    "answer": "NASA",
+    "reason": "include more cycling profiles",
+    "correct": true,
+    "precision": 0.5,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.03725,
+    "context_tokens": 16,
+    "context_bytes": 90
+  },
+  {
+    "project": "Battery state of charge II",
+    "group": "history",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": "NASA",
+    "reason": "include more cycling profiles",
+    "correct": false,
+    "precision": 0.3333333333333333,
+    "recall": 0.5,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.001458,
+    "context_tokens": 22,
+    "context_bytes": 122
+  },
+  {
+    "project": "Battery state of charge II",
+    "group": "history",
+    "variant": "B",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "NASA",
+    "reason": "include more cycling profiles",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.047125,
+    "context_tokens": 23,
+    "context_bytes": 116
+  },
+  {
+    "project": "Battery state of charge II",
+    "group": "history",
+    "variant": "C",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "NASA",
+    "reason": "include more cycling profiles",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.026208,
+    "context_tokens": 23,
+    "context_bytes": 116
+  },
+  {
+    "project": "Battery state of charge II",
+    "group": "history",
+    "variant": "D",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "NASA",
+    "reason": "include more cycling profiles",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.027917,
+    "context_tokens": 23,
+    "context_bytes": 116
+  },
+  {
+    "project": "Battery state of charge II",
+    "group": "unknown",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": 0.0,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.001417,
+    "context_tokens": 22,
+    "context_bytes": 122
+  },
+  {
+    "project": "Battery state of charge II",
+    "group": "unknown",
+    "variant": "B",
+    "sources": [
+      1,
+      6
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": 0.0,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.043459,
+    "context_tokens": 12,
+    "context_bytes": 63
+  },
+  {
+    "project": "Battery state of charge II",
+    "group": "unknown",
+    "variant": "C",
+    "sources": [],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": null,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.025334,
+    "context_tokens": 0,
+    "context_bytes": 0
+  },
+  {
+    "project": "Battery state of charge II",
+    "group": "unknown",
+    "variant": "D",
+    "sources": [],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": null,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.026875,
+    "context_tokens": 0,
+    "context_bytes": 0
+  },
+  {
+    "project": "Solar forecasting",
+    "group": "recall",
+    "variant": "A",
+    "sources": [
+      0,
+      1,
+      2
+    ],
+    "answer": "RMSE",
+    "reason": "",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.001417,
+    "context_tokens": 23,
+    "context_bytes": 113
+  },
+  {
+    "project": "Solar forecasting",
+    "group": "recall",
+    "variant": "B",
+    "sources": [
+      0
+    ],
+    "answer": "RMSE",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.029542,
+    "context_tokens": 8,
+    "context_bytes": 32
+  },
+  {
+    "project": "Solar forecasting",
+    "group": "recall",
+    "variant": "C",
+    "sources": [
+      0
+    ],
+    "answer": "RMSE",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.023667,
+    "context_tokens": 8,
+    "context_bytes": 32
+  },
+  {
+    "project": "Solar forecasting",
+    "group": "recall",
+    "variant": "D",
+    "sources": [
+      0
+    ],
+    "answer": "RMSE",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.020083,
+    "context_tokens": 8,
+    "context_bytes": 32
+  },
+  {
+    "project": "Solar forecasting",
+    "group": "tentative",
+    "variant": "A",
+    "sources": [
+      1,
+      2,
+      3
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": false,
+    "precision": 0.3333333333333333,
+    "recall": 0.5,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.001667,
+    "context_tokens": 22,
+    "context_bytes": 104
+  },
+  {
+    "project": "Solar forecasting",
+    "group": "tentative",
+    "variant": "B",
+    "sources": [
+      0,
+      3
+    ],
+    "answer": "RMSE",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.03,
+    "context_tokens": 14,
+    "context_bytes": 55
+  },
+  {
+    "project": "Solar forecasting",
+    "group": "tentative",
+    "variant": "C",
+    "sources": [
+      3
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": false,
+    "precision": 1.0,
+    "recall": 0.5,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.027875,
+    "context_tokens": 6,
+    "context_bytes": 23
+  },
+  {
+    "project": "Solar forecasting",
+    "group": "tentative",
+    "variant": "D",
+    "sources": [
+      0,
+      3
+    ],
+    "answer": "RMSE",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.02375,
+    "context_tokens": 14,
+    "context_bytes": 55
+  },
+  {
+    "project": "Solar forecasting",
+    "group": "update",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": "MAE",
+    "reason": "limit outlier sensitivity",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.0015,
+    "context_tokens": 22,
+    "context_bytes": 116
+  },
+  {
+    "project": "Solar forecasting",
+    "group": "update",
+    "variant": "B",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "MAE",
+    "reason": "limit outlier sensitivity",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.042875,
+    "context_tokens": 25,
+    "context_bytes": 114
+  },
+  {
+    "project": "Solar forecasting",
+    "group": "update",
+    "variant": "C",
+    "sources": [
+      3,
+      4
+    ],
+    "answer": "MAE",
+    "reason": "limit outlier sensitivity",
+    "correct": true,
+    "precision": 0.5,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.032875,
+    "context_tokens": 17,
+    "context_bytes": 82
+  },
+  {
+    "project": "Solar forecasting",
+    "group": "update",
+    "variant": "D",
+    "sources": [
+      3,
+      4
+    ],
+    "answer": "MAE",
+    "reason": "limit outlier sensitivity",
+    "correct": true,
+    "precision": 0.5,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.035042,
+    "context_tokens": 17,
+    "context_bytes": 82
+  },
+  {
+    "project": "Solar forecasting",
+    "group": "history",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": "MAE",
+    "reason": "limit outlier sensitivity",
+    "correct": false,
+    "precision": 0.3333333333333333,
+    "recall": 0.5,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.0015,
+    "context_tokens": 22,
+    "context_bytes": 116
+  },
+  {
+    "project": "Solar forecasting",
+    "group": "history",
+    "variant": "B",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "MAE",
+    "reason": "limit outlier sensitivity",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.043333,
+    "context_tokens": 25,
+    "context_bytes": 114
+  },
+  {
+    "project": "Solar forecasting",
+    "group": "history",
+    "variant": "C",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "MAE",
+    "reason": "limit outlier sensitivity",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.023708,
+    "context_tokens": 25,
+    "context_bytes": 114
+  },
+  {
+    "project": "Solar forecasting",
+    "group": "history",
+    "variant": "D",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "MAE",
+    "reason": "limit outlier sensitivity",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.0265,
+    "context_tokens": 25,
+    "context_bytes": 114
+  },
+  {
+    "project": "Solar forecasting",
+    "group": "unknown",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": 0.0,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.001291,
+    "context_tokens": 22,
+    "context_bytes": 116
+  },
+  {
+    "project": "Solar forecasting",
+    "group": "unknown",
+    "variant": "B",
+    "sources": [
+      0,
+      1,
+      6
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": 0.0,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.042083,
+    "context_tokens": 20,
+    "context_bytes": 95
+  },
+  {
+    "project": "Solar forecasting",
+    "group": "unknown",
+    "variant": "C",
+    "sources": [],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": null,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.026042,
+    "context_tokens": 0,
+    "context_bytes": 0
+  },
+  {
+    "project": "Solar forecasting",
+    "group": "unknown",
+    "variant": "D",
+    "sources": [],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": null,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.027875,
+    "context_tokens": 0,
+    "context_bytes": 0
+  },
+  {
+    "project": "Agent memory II",
+    "group": "recall",
+    "variant": "A",
+    "sources": [
+      0,
+      1,
+      2
+    ],
+    "answer": "HNSW",
+    "reason": "",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.001292,
+    "context_tokens": 23,
+    "context_bytes": 104
+  },
+  {
+    "project": "Agent memory II",
+    "group": "recall",
+    "variant": "B",
+    "sources": [
+      0
+    ],
+    "answer": "HNSW",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.025875,
+    "context_tokens": 7,
+    "context_bytes": 23
+  },
+  {
+    "project": "Agent memory II",
+    "group": "recall",
+    "variant": "C",
+    "sources": [
+      0
+    ],
+    "answer": "HNSW",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.021875,
+    "context_tokens": 7,
+    "context_bytes": 23
+  },
+  {
+    "project": "Agent memory II",
+    "group": "recall",
+    "variant": "D",
+    "sources": [
+      0
+    ],
+    "answer": "HNSW",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.019958,
+    "context_tokens": 7,
+    "context_bytes": 23
+  },
+  {
+    "project": "Agent memory II",
+    "group": "tentative",
+    "variant": "A",
+    "sources": [
+      1,
+      2,
+      3
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": false,
+    "precision": 0.3333333333333333,
+    "recall": 0.5,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.001917,
+    "context_tokens": 22,
+    "context_bytes": 103
+  },
+  {
+    "project": "Agent memory II",
+    "group": "tentative",
+    "variant": "B",
+    "sources": [
+      0,
+      3
+    ],
+    "answer": "HNSW",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.029041,
+    "context_tokens": 14,
+    "context_bytes": 45
+  },
+  {
+    "project": "Agent memory II",
+    "group": "tentative",
+    "variant": "C",
+    "sources": [
+      3
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": false,
+    "precision": 1.0,
+    "recall": 0.5,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.027375,
+    "context_tokens": 6,
+    "context_bytes": 22
+  },
+  {
+    "project": "Agent memory II",
+    "group": "tentative",
+    "variant": "D",
+    "sources": [
+      0,
+      3
+    ],
+    "answer": "HNSW",
+    "reason": "",
+    "correct": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_update": false,
+    "missed_update": null,
+    "latency_ms": 0.02325,
+    "context_tokens": 14,
+    "context_bytes": 45
+  },
+  {
+    "project": "Agent memory II",
+    "group": "update",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": "IVF",
+    "reason": "reduce memory overhead",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.002,
+    "context_tokens": 22,
+    "context_bytes": 112
+  },
+  {
+    "project": "Agent memory II",
+    "group": "update",
+    "variant": "B",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "IVF",
+    "reason": "reduce memory overhead",
+    "correct": true,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.041083,
+    "context_tokens": 25,
+    "context_bytes": 100
+  },
+  {
+    "project": "Agent memory II",
+    "group": "update",
+    "variant": "C",
+    "sources": [
+      3,
+      4
+    ],
+    "answer": "IVF",
+    "reason": "reduce memory overhead",
+    "correct": true,
+    "precision": 0.5,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.032166,
+    "context_tokens": 17,
+    "context_bytes": 77
+  },
+  {
+    "project": "Agent memory II",
+    "group": "update",
+    "variant": "D",
+    "sources": [
+      3,
+      4
+    ],
+    "answer": "IVF",
+    "reason": "reduce memory overhead",
+    "correct": true,
+    "precision": 0.5,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": false,
+    "latency_ms": 0.034083,
+    "context_tokens": 17,
+    "context_bytes": 77
+  },
+  {
+    "project": "Agent memory II",
+    "group": "history",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": "IVF",
+    "reason": "reduce memory overhead",
+    "correct": false,
+    "precision": 0.3333333333333333,
+    "recall": 0.5,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.001375,
+    "context_tokens": 22,
+    "context_bytes": 112
+  },
+  {
+    "project": "Agent memory II",
+    "group": "history",
+    "variant": "B",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "IVF",
+    "reason": "reduce memory overhead",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.041125,
+    "context_tokens": 25,
+    "context_bytes": 100
+  },
+  {
+    "project": "Agent memory II",
+    "group": "history",
+    "variant": "C",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "IVF",
+    "reason": "reduce memory overhead",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.023459,
+    "context_tokens": 25,
+    "context_bytes": 100
+  },
+  {
+    "project": "Agent memory II",
+    "group": "history",
+    "variant": "D",
+    "sources": [
+      0,
+      3,
+      4
+    ],
+    "answer": "IVF",
+    "reason": "reduce memory overhead",
+    "correct": true,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.032834,
+    "context_tokens": 25,
+    "context_bytes": 100
+  },
+  {
+    "project": "Agent memory II",
+    "group": "unknown",
+    "variant": "A",
+    "sources": [
+      4,
+      5,
+      6
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": 0.0,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.001334,
+    "context_tokens": 22,
+    "context_bytes": 112
+  },
+  {
+    "project": "Agent memory II",
+    "group": "unknown",
+    "variant": "B",
+    "sources": [
+      1,
+      6
+    ],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": 0.0,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.0395,
+    "context_tokens": 12,
+    "context_bytes": 63
+  },
+  {
+    "project": "Agent memory II",
+    "group": "unknown",
+    "variant": "C",
+    "sources": [],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": null,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.025167,
+    "context_tokens": 0,
+    "context_bytes": 0
+  },
+  {
+    "project": "Agent memory II",
+    "group": "unknown",
+    "variant": "D",
+    "sources": [],
+    "answer": null,
+    "reason": "",
+    "correct": true,
+    "precision": null,
+    "recall": null,
+    "false_update": null,
+    "missed_update": null,
+    "latency_ms": 0.027042,
+    "context_tokens": 0,
+    "context_bytes": 0
+  }
+]

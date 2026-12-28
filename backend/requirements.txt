@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+httpx
+pydantic>=2
+openai
+pytest
+ruff
+numpy
+pandas
+psycopg[binary]
+python-dotenv
+tiktoken

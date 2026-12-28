@@ -1,0 +1,14 @@
+data/
+__pycache__/
+node_modules/
+.DS_Store
+
+.venv/
+.env
+.env.local
+.expo/
+dist/
+*.sqlite*
+.ruff_cache/
+.pytest_cache/
+.api/
