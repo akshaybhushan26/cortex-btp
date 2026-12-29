@@ -35,10 +35,10 @@ const cells = Array.from(qr, (on, i) =>
 ).join("");
 const html = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pair your phone · Cortex</title>
-<style>body{margin:0;background:#f6f6ef;color:#193832;text-align:center;font:17px/1.5 system-ui}main{max-width:430px;margin:6vh auto;padding:24px}h1{letter-spacing:-1px}svg{width:min(310px,90%);background:white;border-radius:16px}strong{font-size:34px;letter-spacing:5px;display:block;color:#126456}small{color:#506763}</style>
-<main><h1>Cortex</h1><p>Connect your phone to the same trusted Wi-Fi as this Mac. Install Expo Go, then scan with the iPhone Camera or Expo Go on Android.</p>
+<style>body{margin:0;background:#F8F8F6;color:#191B1A;text-align:center;font:17px/1.5 system-ui}main{max-width:430px;margin:2vh auto;padding:24px}h1{font:36px Georgia,serif;letter-spacing:-1px;color:#286455}svg{width:min(310px,90%);background:white;border-radius:16px}strong{font-size:34px;letter-spacing:5px;display:block;color:#286455}small{color:#506763}</style>
+<main><h1>Pair with Cortex</h1><p>Connect your phone to the same trusted Wi-Fi as this Mac. Install Expo Go, then scan with the iPhone Camera or Expo Go on Android.</p>
 <svg viewBox="-4 -4 ${size + 8} ${size + 8}" shape-rendering="crispEdges" aria-label="Expo Go project">${cells}</svg>
-<p>Enter this pairing code in Cortex<strong>${pin}</strong></p>
+<p>Enter this code on your phone<strong>${pin}</strong></p>
 <small>${url}<br>Keep this code private. Local traffic uses HTTP.</small></main>`;
 const page = createServer((req, res) => {
   if (

@@ -6,7 +6,7 @@ Delhi Technological University · Electrical Engineering · Major Project-I · G
 
 Cortex is an Expo client and Python memory engine. Its tested presentation mode runs on a Mac with a local API. It records explicit decisions, keeps tentative alternatives separate and explains changes with source messages. The default responses are labeled templates. Live AI is opt-in and unverified.
 
-[Three-minute walkthrough](docs/demo.md) · [Status](IMPLEMENTATION_STATUS.md) · [Engineering review](AUDIT.md) · [Results](docs/evaluation.md) · [Viva](docs/viva.md)
+[Mobile screenshots](docs/mobile.md) · [Three-minute walkthrough](docs/demo.md) · [Status](IMPLEMENTATION_STATUS.md) · [Engineering review](AUDIT.md) · [Results](docs/evaluation.md) · [Viva](docs/viva.md)
 
 ## macOS setup
 

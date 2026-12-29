@@ -1,253 +1,468 @@
 import { useState } from "react";
 import { View } from "react-native";
+import { router } from "expo-router";
 import { useForm, Controller } from "react-hook-form";
 import { z } from "zod";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { router } from "expo-router";
-import { api, useWorkspace, useSelection, setToken } from "../session";
-import { Screen, T, Field, B, Card, Sheet, st } from "../ui";
+import { useQuery } from "@tanstack/react-query";
+import {
+  Settings2,
+  ChartNoAxesColumn,
+  Folder,
+  FolderOpen,
+  Archive,
+  Ellipsis,
+  Plus,
+  ArrowUpRight,
+  ArrowRight,
+  FlaskConical,
+  FileText,
+  Bookmark,
+  Layers,
+  Trash2,
+  Pencil,
+  RotateCcw,
+  Clock3,
+  ChevronRight,
+} from "lucide-react-native";
+import { api, useWorkspace, useSelection } from "../session";
+import {
+  Screen,
+  Mark,
+  T,
+  B,
+  st,
+  Field,
+  IconButton,
+  Tap,
+  Row,
+  Sheet,
+  Rule,
+  age,
+  cap,
+  pending,
+  openMemory,
+  ErrorBox,
+  useColors,
+} from "../ui";
+import { Settings, Evaluation } from "../panels";
+import Svg, { Path } from "react-native-svg";
+
+function Contours() {
+  const c = useColors();
+  return (
+    <View
+      pointerEvents="none"
+      style={{ position: "absolute", right: -46, top: -46, opacity: 0.13 }}
+    >
+      <Svg width={190} height={170} viewBox="0 0 190 170">
+        {Array.from({ length: 12 }, (_, i) => (
+          <Path
+            key={i}
+            d="M25 92C12 39 81 8 113 35C138 57 165 50 165 86C165 130 104 162 74 136C52 117 32 126 25 92Z"
+            fill="none"
+            stroke={c.accent}
+            strokeWidth={1.3}
+            transform={
+              "translate(95 85) rotate(" +
+              i * 8 +
+              ") scale(" +
+              (1.22 - i * 0.077) +
+              ") translate(-95 -85)"
+            }
+          />
+        ))}
+      </Svg>
+    </View>
+  );
+}
 export default function Home() {
   const w = useWorkspace(),
-    p = w.p,
-    cache = useQueryClient();
-  const live = useSelection((s) => s.live);
-  const [modal, show] = useState("");
-  const [token, change] = useState("");
-  const [error, setError] = useState("");
+    { p, s } = w,
+    c = useColors(),
+    active = p && !p.archived;
+  const [modal, show] = useState(""),
+    [error, setError] = useState("");
   const { control, handleSubmit, reset } = useForm({
     defaultValues: { name: "" },
   });
   const health = useQuery({
     queryKey: ["health"],
     queryFn: () => api<{ live: boolean; auth: string }>("/health"),
+    refetchOnWindowFocus: true,
   });
-  const evaluation = useQuery({
-    queryKey: ["evaluation"],
-    enabled: modal === "Evaluation",
-    queryFn: () =>
-      api<{ variant: string; precision: number; recall: number }[]>(
-        "/evaluation",
-      ),
-  });
-  const go = () => router.navigate("/chat");
-  const pending =
-    p?.memories.filter((m) => ["proposed", "uncertain"].includes(m.status)) ||
-    [];
-  const open = (title: string) => {
-    reset({ name: title === "Rename" ? p?.name || "" : "" });
+  function open(name: string) {
+    reset({ name: name === "Rename" ? p?.name || "" : "" });
     setError("");
-    show(title);
-  };
-  const submit = handleSubmit(async ({ name }) => {
-    const valid = z.string().trim().min(1).max(90).safeParse(name);
-    if (!valid.success) return setError("Enter a name up to 90 characters.");
+    show(name);
+  }
+  const close = () => show("");
+  const go = () => router.navigate("/chat");
+  const create = handleSubmit(async ({ name }) => {
+    const checked = z.string().trim().min(1).max(90).safeParse(name);
+    if (!checked.success)
+      return setError("Enter a project name up to 90 characters.");
     if (
       await (modal === "Rename"
         ? w.write("", { name }, "PATCH")
         : w.write("/projects", { name }, "POST", true))
     )
-      show("");
+      close();
   });
+  async function demo() {
+    if (await w.write("/demo", {}, "POST", true)) {
+      close();
+      go();
+    }
+  }
+  const hour = new Date().getHours();
+  const review = p?.memories.filter(pending) || [];
+  const decisions =
+    p?.memories.filter(
+      (m) => m.status === "confirmed" && m.category === "decision",
+    ) || [];
+  const current = decisions.at(-1);
+  const latest = [
+    ...(p?.sessions || []).map((x) => x.messages.at(-1)?.created || ""),
+    ...(p?.notes || []).map((n) => n.created),
+  ]
+    .sort()
+    .at(-1);
+  const events = [
+    ...(p?.memories || [])
+      .filter((m) => m.status !== "superseded" && m.status !== "deleted")
+      .map((m) => ({
+        id: m.id,
+        title: cap(m.subject) + " · " + m.value,
+        sub:
+          m.category === "decision" && m.parent && m.status === "confirmed"
+            ? "Decision changed"
+            : cap(m.status) + " " + m.category,
+        when: m.updated,
+        icon: Layers,
+        run: () => openMemory(m.id),
+      })),
+    ...(p?.notes || []).map((n) => ({
+      id: n.id,
+      title: n.text,
+      sub: n.source ? "Message saved" : "Note saved",
+      when: n.created,
+      icon: n.source ? Bookmark : FileText,
+      run: () => router.navigate("/library"),
+    })),
+  ]
+    .sort((a, b) => b.when.localeCompare(a.when))
+    .slice(0, 3);
   return (
-    <Screen home w={w} title="Cortex">
-      <View style={st.row}>
-        <T tone="muted">
-          {new Date().getHours() < 12 ? "Good morning" : "Welcome back"}
-        </T>
-        <B label="Settings" run={() => open("Settings")} />
-      </View>
-      {p && !p.archived ? (
-        <Card>
-          <T tone="accent" kind="label">
-            ACTIVE PROJECT
-          </T>
-          <T kind="head">{p.name}</T>
-          <T tone="muted">
-            {p.sessions.length} conversations · {pending.length} pending
-          </T>
-          <B primary label="Continue conversation" run={go} />
-          <View style={st.row}>
-            <B label="Review memory" run={() => router.navigate("/memory")} />
-            <B label="Manage" run={() => open("Manage")} />
-          </View>
-          {p.memories
-            .filter(
-              (m) =>
-                m.status === "confirmed" ||
-                (m.category === "open question" && pending.includes(m)),
-            )
-            .slice(-3)
-            .reverse()
-            .map((m) => (
-              <T key={m.id}>
-                {m.subject} · {m.value}
-              </T>
-            ))}
-        </Card>
-      ) : (
-        <Card>
-          <T kind="head">Research across sessions</T>
-          <T>
-            Start a project or explore eight synthetic conversations and the
-            evidence behind a revised decision.
-          </T>
-        </Card>
-      )}
-      <B label="Create project" primary run={() => open("Create project")} />
-      <T kind="head">Workspaces</T>
-      {w.projects.map((item) => (
-        <Card key={item.id}>
-          <T>{item.name}</T>
-          <T kind="label" tone="muted">
-            {item.demo ? "Synthetic · " : ""}
-            {item.archived ? "Archived" : "Active"}
-          </T>
-          <B
-            label={item.archived ? "Manage archive" : "Open workspace"}
-            run={() => {
-              w.select(item.id);
-              if (item.archived) open("Manage");
-              else go();
-            }}
+    <Screen w={w} key={p?.id}>
+      <View style={st.between}>
+        <View style={st.row}>
+          <Mark size={32} />
+          <T kind="word">Cortex</T>
+        </View>
+        <View style={st.row}>
+          <IconButton
+            icon={ChartNoAxesColumn}
+            label="Evaluation"
+            run={() => open("Memory evaluation")}
           />
-        </Card>
-      ))}
-      <B
-        label="Load synthetic demo"
-        disabled={w.busy}
-        run={async () => {
-          if (await w.write("/demo", {}, "POST", true)) go();
-        }}
-      />
-      <B label="Evaluation" run={() => open("Evaluation")} />
-      {!!modal && (
-        <Sheet title={modal} close={() => show("")}>
-          {["Rename", "Create project"].includes(modal) && (
+          <IconButton
+            icon={Settings2}
+            label="Settings"
+            run={() => open("Settings")}
+          />
+        </View>
+      </View>
+      <View style={[st.group, { marginTop: 8 }]}>
+        <T kind="hero">
+          Good {hour < 12 ? "morning" : hour < 17 ? "afternoon" : "evening"}.
+        </T>
+        <T tone="muted">
+          {active
+            ? "Pick up where you left off."
+            : "Give your research a place to grow."}
+        </T>
+      </View>
+      {active ? (
+        <View
+          style={[
+            st.panel,
+            { backgroundColor: c.soft, overflow: "hidden", gap: 16 },
+          ]}
+        >
+          <Contours />
+          <View style={st.between}>
+            <T kind="label" tone="accent">
+              {p.demo ? "Synthetic demo" : "Active workspace"}
+            </T>
+            <IconButton
+              icon={Ellipsis}
+              label="Manage"
+              run={() => open("Manage")}
+            />
+          </View>
+          <View style={st.group}>
+            <T kind="feature">{p.name}</T>
+            <View style={st.row}>
+              <Clock3 size={14} color={c.muted} />
+              <T kind="sub" tone="muted">
+                {latest ? age(latest) + " · " : ""}
+                {p.sessions.length}{" "}
+                {p.sessions.length === 1 ? "conversation" : "conversations"}
+              </T>
+            </View>
+          </View>
+          {current ? (
+            <Tap label="Current decision" run={() => openMemory(current.id)}>
+              <View style={st.between}>
+                <View style={st.flex}>
+                  <T kind="sub" tone="muted">
+                    Current {current.subject}
+                  </T>
+                  <T kind="strong" lines={2}>
+                    {current.value}
+                  </T>
+                </View>
+                <ArrowUpRight size={18} color={c.accent} />
+              </View>
+            </Tap>
+          ) : (
+            !!s?.messages.length && <T lines={2}>{s.messages[0].text}</T>
+          )}
+          <B primary label="Continue conversation" icon={ArrowRight} run={go} />
+        </View>
+      ) : (
+        !w.loading && (
+          <View
+            style={[
+              st.panel,
+              { backgroundColor: c.soft, gap: 16, overflow: "hidden" },
+            ]}
+          >
+            <Contours />
+            <T kind="label" tone="accent">
+              Research workspace
+            </T>
+            <T kind="feature">From first idea to final decision.</T>
+            <T tone="muted">
+              Keep conversations, evidence and notes together across sessions.
+            </T>
+            <B
+              label="Create project"
+              primary
+              icon={Plus}
+              run={() => open("Create project")}
+            />
+          </View>
+        )
+      )}
+      {active && review.length > 0 && (
+        <Tap
+          label="Review memory"
+          run={() => {
+            useSelection.setState({ review: true, detail: "" });
+            router.navigate("/memory");
+          }}
+        >
+          <View style={[st.row, { gap: 12 }]}>
+            <View
+              style={{
+                backgroundColor: c.pending + "16",
+                padding: 10,
+                borderRadius: 12,
+              }}
+            >
+              <Layers size={20} color={c.pending} />
+            </View>
+            <View style={[st.flex, st.group]}>
+              <T kind="strong">
+                {review.length}{" "}
+                {review.length === 1 ? "memory needs" : "memories need"} review
+              </T>
+              <T kind="sub" tone="muted" lines={1}>
+                {review.map((m) => cap(m.subject)).join(" · ")}
+              </T>
+            </View>
+            <ChevronRight color={c.faint} size={18} />
+          </View>
+        </Tap>
+      )}
+      {!!w.projects.length && (
+        <View>
+          <View style={st.between}>
+            <T kind="head">Workspaces</T>
+            {active && (
+              <IconButton
+                label="Create project"
+                icon={Plus}
+                run={() => open("Create project")}
+              />
+            )}
+          </View>
+          {w.projects.map((item) => (
+            <View key={item.id}>
+              <Rule />
+              <View style={st.row}>
+                <View style={st.flex}>
+                  <Row
+                    icon={
+                      item.archived
+                        ? Archive
+                        : item.id === p?.id
+                          ? FolderOpen
+                          : Folder
+                    }
+                    title={item.name}
+                    sub={
+                      item.archived
+                        ? "Archived"
+                        : item.demo
+                          ? "Synthetic demo"
+                          : item.id === p?.id
+                            ? "Active workspace"
+                            : undefined
+                    }
+                    run={() => {
+                      w.select(item.id);
+                      if (item.archived) open("Manage");
+                      else go();
+                    }}
+                  />
+                </View>
+                <IconButton
+                  label={"Manage " + item.name}
+                  icon={Ellipsis}
+                  run={() => {
+                    if (p?.id !== item.id) w.select(item.id);
+                    open("Manage");
+                  }}
+                />
+              </View>
+            </View>
+          ))}
+        </View>
+      )}
+      {active && !!events.length && (
+        <View style={st.group}>
+          <T kind="head">Recent activity</T>
+          {events.map((e) => (
+            <Row
+              key={e.id}
+              title={e.sub}
+              sub={e.title}
+              icon={e.icon}
+              run={e.run}
+              tail={
+                <T kind="meta" tone="muted">
+                  {age(e.when)}
+                </T>
+              }
+            />
+          ))}
+        </View>
+      )}
+      <View>
+        <T kind="label" tone="muted">
+          Research tools
+        </T>
+        <Row
+          icon={FlaskConical}
+          title="Load synthetic demo"
+          sub="Induction Motor Fault Detection"
+          run={demo}
+        />
+        <Rule />
+        <Row
+          icon={ChartNoAxesColumn}
+          title="Memory evaluation"
+          sub="Compare retrieval strategies"
+          run={() => open("Memory evaluation")}
+        />
+      </View>
+      {modal !== "" && (
+        <Sheet
+          title={modal}
+          close={close}
+          full={["Memory evaluation", "Settings"].includes(modal)}
+        >
+          {modal === "Memory evaluation" && <Evaluation />}
+          {modal === "Settings" && (
+            <Settings w={w} health={health.data} open={open} demo={demo} />
+          )}
+          {["Create project", "Rename"].includes(modal) && (
             <>
+              <T tone="muted">
+                Choose a name you’ll recognize in Chat and Memory.
+              </T>
               <Controller
                 control={control}
                 name="name"
                 render={({ field }) => (
                   <Field
+                    autoFocus
                     placeholder="Project name"
                     value={field.value}
                     onChangeText={field.onChange}
                     maxLength={90}
+                    onSubmitEditing={() => create()}
                   />
                 )}
               />
-              <B label="Save project" primary run={submit} disabled={w.busy} />
+              <B label="Save project" primary busy={w.busy} run={create} />
             </>
           )}
           {modal === "Manage" && p && (
             <>
-              <T>{p.name}</T>
-              <B label="Rename" run={() => open("Rename")} />
-              <B
-                label={p.archived ? "Restore" : "Archive"}
-                run={async () => {
-                  if (await w.write("", { archived: !p.archived }, "PATCH"))
-                    show("");
-                }}
-              />
-              {p.demo && !p.archived && (
-                <B label="Reset demo" run={() => open("Reset demo")} />
-              )}
-              <B
-                label="Delete project"
-                danger
-                run={() => open("Delete project")}
-              />
+              <T kind="feature">{p.name}</T>
+              <View>
+                <Row title="Rename" icon={Pencil} run={() => open("Rename")} />
+                <Rule />
+                <Row
+                  title={p.archived ? "Restore" : "Archive"}
+                  icon={Archive}
+                  run={async () => {
+                    if (await w.write("", { archived: !p.archived }, "PATCH"))
+                      close();
+                  }}
+                />
+                {p.demo && !p.archived && (
+                  <Row
+                    title="Reset demo"
+                    icon={RotateCcw}
+                    run={() => open("Reset demo")}
+                  />
+                )}
+                <Rule />
+                <Row
+                  title="Delete project"
+                  icon={Trash2}
+                  danger
+                  run={() => open("Delete project")}
+                />
+              </View>
             </>
           )}
-          {["Delete project", "Reset demo"].includes(modal) && p && (
+          {["Reset demo", "Delete project"].includes(modal) && p && (
             <>
               <T>
                 All changes in {p.name} will be lost. This cannot be undone.
               </T>
               <B
-                danger
                 label="Confirm"
+                danger
+                busy={w.busy}
                 run={async () => {
                   if (
                     await (modal === "Reset demo"
                       ? w.write("/reset")
                       : w.write("?revision=" + p.revision, {}, "DELETE"))
                   )
-                    show("");
+                    close();
                 }}
               />
+              <B plain label="Cancel" run={close} />
             </>
           )}
-          {modal === "Settings" && (
-            <>
-              <T>API · {health.data?.auth || "unavailable"}</T>
-              <T>
-                Offline mode uses local templates. Live mode sends messages and
-                context to OpenAI.
-              </T>
-              <B
-                label={live ? "Use offline templates" : "Enable live AI"}
-                disabled={!health.data?.live && !live}
-                run={() => useSelection.setState({ live: !live })}
-              />
-              {health.data?.auth === "supabase" && (
-                <>
-                  <Field
-                    secureTextEntry
-                    value={token}
-                    onChangeText={change}
-                    placeholder="Supabase user access token"
-                  />
-                  <B
-                    label="Set session"
-                    run={async () => {
-                      try {
-                        await setToken(token);
-                        change("");
-                        w.select("");
-                        cache.clear();
-                        show("");
-                        w.refresh();
-                      } catch (e) {
-                        setError(String(e));
-                      }
-                    }}
-                  />
-                </>
-              )}
-              <B label="Refresh data" run={w.refresh} />
-            </>
-          )}
-          {modal === "Evaluation" && (
-            <>
-              <T>
-                Offline synthetic retrieval · 50 questions. No model scores.
-              </T>
-              {evaluation.data?.map((row) => (
-                <Card key={row.variant}>
-                  <T>
-                    {
-                      (
-                        {
-                          A: "A · Recent history",
-                          B: "B · Flat TF-IDF",
-                          C: "C · No confirmation gate",
-                          D: "D · Cortex",
-                        } as Record<string, string>
-                      )[row.variant]
-                    }
-                  </T>
-                  <T>
-                    Precision {row.precision.toFixed(2)} · Recall{" "}
-                    {row.recall.toFixed(2)}
-                  </T>
-                </Card>
-              ))}
-              {evaluation.error && <T>{evaluation.error.message}</T>}
-            </>
-          )}
-          {!!(error || w.error) && <T tone="danger">{error || w.error}</T>}
+          <ErrorBox error={error || w.error} />
         </Sheet>
       )}
     </Screen>

@@ -39,17 +39,27 @@ export type Header = {
 export type Project = Header & {
   sessions: { id: string; messages: Message[] }[];
   memories: Memory[];
-  notes: { id: string; text: string; source: string | null }[];
+  notes: { created: string; id: string; text: string; source: string | null }[];
 };
-type Selection = { pid: string; sid: string; live: boolean; source: string };
+type Selection = {
+  pid: string;
+  sid: string;
+  live: boolean;
+  source: string;
+  detail: string;
+  review: boolean;
+};
 export const useSelection = create<Selection>(() => ({
   pid: "",
   sid: "",
   live: false,
   source: "",
+  detail: "",
+  review: false,
 }));
 export const phoneHost = process.env.EXPO_PUBLIC_CORTEX_PHONE;
 let pairingCode = "";
+export const usePairing = create(() => ({ ready: !phoneHost }));
 export async function pair(code: string) {
   pairingCode = code;
   try {
@@ -105,6 +115,8 @@ export async function api<T>(
   });
   if (!res.ok) {
     const err = await res.json();
+    if (phoneHost && res.status === 401 && path !== "/me")
+      usePairing.setState({ ready: false });
     throw Error(
       typeof err.detail === "string"
         ? err.detail
@@ -151,7 +163,7 @@ export function useWorkspace() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const select = (pid: string, sid = "", source = "") =>
-    useSelection.setState({ pid, sid, source });
+    useSelection.setState({ pid, sid, source, detail: "", review: false });
   function commit(next: Project, sid = "") {
     cache.setQueryData(["project", next.id], next);
     void cache.invalidateQueries({ queryKey: ["projects"] });

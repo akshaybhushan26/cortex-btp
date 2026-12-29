@@ -1,4 +1,15 @@
-# Implementation status · 27 December 2026
+# Implementation status · 28 December 2026
+
+## Mobile redesign
+
+See [the screen comparison](docs/mobile.md) and [the panel walkthrough](docs/demo.md). Home, Chat, Memory, Library, evaluation, preferences and pairing now share a design system. Memory distinguishes tentative alternatives from confirmed decisions, with a linked timeline and source messages. The application reads the existing API and recorded evaluation data. The redesign changed no research algorithms, database migrations or benchmark outputs.
+
+- Expo web walkthroughs passed at 393 × 852 and 320 × 640. The test covers a synthetic project, real API writes to a temporary database, a proposed alternative, replacement and confirmation, source links, saved messages, notes, appearance, evaluation, reload and reset. These are browser dimensions.
+- Strict TypeScript, ESLint, all 20 Expo Doctor checks, native and web exports, Ruff, 24 Python tests, both local database checks and the legacy browser regression passed. PostgreSQL 16 tested the core migration. PGlite tested pgvector.
+- Expo Go 58.0.9 launched on the paired iPhone Air. The phone was locked at the visual check. The iOS manifest and updated bundle were served on the LAN. A separate Chrome check against the running phone API rejected an incorrect code, accepted the valid code and reached Home. On-handset pairing, keyboard layout, touch and haptics still require a hands-on check.
+- Live generation and hosted Supabase remain unverified. The offline phone launcher uses the local API and trusted Wi-Fi.
+
+## Original implementation · 27 December 2026
 
 The original 21-section brief governs this review. The immediate deliverable is a **local, confirmation-aware demonstration**. The complete hosted product and experimental validation are unfinished.
 

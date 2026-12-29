@@ -1,15 +1,25 @@
-import { useState, useRef } from "react";
-import {
-  View,
-  ScrollView,
-  KeyboardAvoidingView,
-  Platform,
-  useColorScheme,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { router } from "expo-router";
-import * as Clipboard from "expo-clipboard";
+import { useState, useRef, useEffect, useMemo, memo } from "react";
+import { View, FlatList, Platform } from "react-native";
 import { useMarkdown } from "react-native-marked";
+import * as Clipboard from "expo-clipboard";
+import {
+  ArrowUp,
+  History,
+  SquarePen,
+  Ellipsis,
+  Bookmark,
+  BookmarkCheck,
+  Copy,
+  Check,
+  Layers,
+  ArrowUpRight,
+  Square,
+  MessageCircle,
+  ArrowDown,
+  ChevronRight,
+  RotateCw,
+  X,
+} from "lucide-react-native";
 import {
   api,
   useWorkspace,
@@ -17,45 +27,164 @@ import {
   type Project,
   type Message,
 } from "../session";
-import { B, T, st, Field, Sheet, Card, useColors } from "../ui";
-function Body({ text }: { text: string }) {
-  const rendered = useMarkdown(text.replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1"), {
-    colorScheme: useColorScheme() ?? "light",
-  });
-  return <View>{rendered}</View>;
-}
-export default function Chat() {
-  const w = useWorkspace();
-  return <Content key={w.p?.id + "-" + w.s?.id} />;
-}
-function Content() {
-  const w = useWorkspace(),
-    { p, s } = w,
-    c = useColors();
-  const selected = useSelection();
-  const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
-  const [draft, edit] = useState(""),
-    [answer, delta] = useState(""),
-    [error, warn] = useState("");
-  const [history, show] = useState(false),
-    [detail, inspect] = useState<Message>();
-  const [controller, stop] = useState<AbortController>();
-  const [saved, setSaved] = useState("");
-  const busy = !!controller || w.busy;
+import {
+  T,
+  st,
+  Field,
+  Sheet,
+  Card,
+  useColors,
+  Selector,
+  IconButton,
+  Row,
+  Mark,
+  Tap,
+  Notice,
+  Frame,
+  ErrorBox,
+  Rule,
+  Enter,
+  Badge,
+  openMemory,
+  openSource,
+  date,
+  age,
+  cap,
+  type Workspace,
+} from "../ui";
+import { mono } from "../theme";
+import { router } from "expo-router";
 
+const Markdown = memo(function Markdown({ text }: { text: string }) {
+  const c = useColors();
+  const content = useMarkdown(text.replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1"), {
+    colorScheme: c.dark ? "dark" : "light",
+    styles: {
+      text: { fontSize: 17, lineHeight: 26, color: c.text },
+      codeText: { fontFamily: mono, fontSize: 14, color: c.text },
+      code: { backgroundColor: c.surface, borderRadius: 12, padding: 12 },
+      paragraph: { marginBottom: 8 },
+    },
+  });
+  return <View>{content}</View>;
+});
+function Evidence({
+  w,
+  msg,
+  close,
+}: {
+  w: Workspace;
+  msg: Message;
+  close: () => void;
+}) {
+  const p = w.p!;
+  const used = p.memories.filter((m) =>
+    [...msg.memories, ...msg.changes].includes(m.id),
+  );
+  const sources = p.sessions.flatMap((session) =>
+    session.messages.filter((x) => msg.sources.includes(x.id)),
+  );
+  return (
+    <Sheet title="Evidence at response time" close={close}>
+      <T kind="sub" tone="muted">
+        {date(msg.created)} · {msg.mode}
+      </T>
+      <T kind="label" tone="accent">
+        Original evidence
+      </T>
+      {sources.map((m) => (
+        <Tap
+          key={m.id}
+          label={"Open source " + m.text}
+          run={() => {
+            close();
+            openSource(w, m.id);
+          }}
+        >
+          <Card>
+            <T>“{m.text}”</T>
+            <View style={st.between}>
+              <T kind="meta" tone="muted">
+                {date(m.created)}
+              </T>
+              <T kind="sub" tone="accent">
+                View source ↗
+              </T>
+            </View>
+          </Card>
+        </Tap>
+      ))}
+      {!!used.length && (
+        <>
+          <T kind="label" tone="accent">
+            Memory now
+          </T>
+          <T kind="sub" tone="muted">
+            Statuses reflect changes made since this reply. Open a memory to see
+            its full timeline.
+          </T>
+        </>
+      )}
+      {used.map((m) => {
+        const prior = p.memories.find((old) => old.id === m.parent);
+        return (
+          <View key={m.id}>
+            <Badge status={m.status} />
+            <Row
+              title={cap(m.subject) + " · " + m.value}
+              sub={prior ? "Previously " + prior.value : date(m.updated)}
+              run={() => {
+                close();
+                openMemory(m.id);
+              }}
+            />
+            <Rule />
+          </View>
+        );
+      })}
+    </Sheet>
+  );
+}
+function Composer({
+  w,
+  stream,
+}: {
+  w: Workspace;
+  stream: (x: string) => void;
+}) {
+  const { p, s } = w,
+    c = useColors();
+  const [draft, edit] = useState(""),
+    [error, warn] = useState(""),
+    [busy, wait] = useState(false),
+    [height, resize] = useState(44);
+  const request = useRef<AbortController | null>(null);
+  useEffect(() => () => request.current?.abort(), []);
   async function send() {
-    if (!draft.trim() || busy || !p || !s) return;
-    const abort = new AbortController();
-    stop(abort);
+    if (!draft.trim() || request.current || !p || !s) return;
+    const abort = new AbortController(),
+      selected = useSelection.getState();
+    request.current = abort;
+    wait(true);
     warn("");
-    delta("");
+    stream("Working…");
+    let text = "";
     try {
       const next = await api<Project>(
-        w.path + "/sessions/" + s.id + "/messages?stream=true",
+        w.path +
+          "/sessions/" +
+          s.id +
+          "/messages" +
+          (selected.live ? "?stream=true" : ""),
         { revision: p.revision, text: draft, live: selected.live },
         "POST",
         abort.signal,
-        (x) => delta((old) => old + x),
+        selected.live
+          ? (x) => {
+              text += x;
+              stream(text);
+            }
+          : undefined,
       );
       if (
         !abort.signal.aborted &&
@@ -64,233 +193,485 @@ function Content() {
       ) {
         w.commit(next, s.id);
         edit("");
+        resize(44);
       }
     } catch (e) {
       warn(
         abort.signal.aborted
           ? "Stopped. Refresh to check saved messages."
-          : String(e),
+          : e instanceof Error
+            ? e.message
+            : "Please try again.",
       );
     } finally {
-      stop(undefined);
-      delta("");
+      request.current = null;
+      wait(false);
+      stream("");
     }
   }
-  const source = s?.messages.find((x) => x.id === selected.source);
-  const evidence = p?.sessions.flatMap((session) =>
-    session.messages
-      .filter((m) => detail?.sources.includes(m.id))
-      .map((m) => ({ session, m })),
-  );
   return (
-    <SafeAreaView
-      edges={["top", "left", "right"]}
-      style={{ flex: 1, backgroundColor: c.bg }}
+    <View
+      style={{
+        gap: 8,
+        paddingHorizontal: 16,
+        paddingTop: 8,
+        paddingBottom: 12,
+      }}
     >
-      <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+      <ErrorBox
+        error={error}
+        retry={() => {
+          warn("");
+          w.refresh();
+        }}
+      />
+      <View
+        style={[
+          st.row,
+          {
+            alignItems: "flex-end",
+            padding: 6,
+            borderRadius: 26,
+            borderWidth: 1,
+            borderColor: c.line,
+            backgroundColor: c.card,
+          },
+        ]}
+      >
+        <Field
+          multiline
+          placeholder="Ask Cortex…"
+          accessibilityLabel="Message Cortex"
+          value={draft}
+          onChangeText={(v) => {
+            edit(v);
+            if (error) warn("");
+          }}
+          editable={!busy}
+          maxLength={1500}
+          onContentSizeChange={(e) =>
+            resize(
+              Math.min(128, Math.max(44, e.nativeEvent.contentSize.height + 8)),
+            )
+          }
+          style={{
+            flex: 1,
+            backgroundColor: "transparent",
+            borderWidth: 0,
+            paddingHorizontal: 10,
+            paddingVertical: 10,
+            minHeight: 44,
+            height: Platform.OS === "web" ? undefined : height,
+            maxHeight: 128,
+          }}
+        />
+        {busy ? (
+          <IconButton
+            label="Stop"
+            primary
+            icon={Square}
+            run={() => request.current?.abort()}
+          />
+        ) : (
+          <IconButton
+            primary
+            label={error ? "Retry" : "Send"}
+            icon={error ? RotateCw : ArrowUp}
+            disabled={!draft.trim() || w.busy}
+            run={send}
+          />
+        )}
+      </View>
+    </View>
+  );
+}
+function Bubble({
+  m,
+  w,
+  inspect,
+}: {
+  m: Message;
+  w: Workspace;
+  inspect: () => void;
+}) {
+  const c = useColors(),
+    [copied, copy] = useState(false),
+    p = w.p!;
+  const time = new Date(m.created).toLocaleTimeString(undefined, {
+    hour: "numeric",
+    minute: "2-digit",
+  });
+  const saved = p.notes.some((n) => n.source === m.id);
+  const changed = p.memories.some(
+    (x) =>
+      [...m.memories, ...m.changes].includes(x.id) &&
+      x.ended &&
+      x.ended > m.created,
+  );
+  const count = m.memories.length;
+  const indicator = count
+    ? count + (count === 1 ? " memory used" : " memories used")
+    : m.changes.length
+      ? m.changes.length +
+        (m.changes.length === 1 ? " memory saved" : " memories saved")
+      : m.sources.length + " sources";
+  if (m.role === "user")
+    return (
+      <View
         style={{
-          flex: 1,
-          width: "100%",
-          maxWidth: 740,
-          alignSelf: "center",
-          padding: 14,
-          gap: 10,
+          alignSelf: "flex-end",
+          maxWidth: "82%",
+          alignItems: "flex-end",
+          gap: 5,
+          marginTop: 12,
+          marginBottom: 20,
         }}
       >
-        <B
-          label={p?.name || "Choose project"}
-          run={() => router.navigate("/")}
-        />
-        {p && s && !p.archived && (
-          <>
-            <View style={st.row}>
-              <B label="History" disabled={busy} run={() => show(true)} />
-              <B
-                primary
-                disabled={busy}
-                label="New conversation"
-                run={() => w.write("/sessions")}
-              />
-            </View>
-            <T kind="label" tone="accent">
-              {p.demo ? "Synthetic · " : ""}Session {p.sessions.indexOf(s) + 1}{" "}
-              · {selected.live ? "Live AI enabled" : "Offline templates"}
+        <View
+          style={{
+            paddingHorizontal: 16,
+            paddingVertical: 12,
+            borderRadius: 20,
+            borderBottomRightRadius: 6,
+            backgroundColor: c.surface,
+          }}
+        >
+          <T selectable kind="chat">
+            {m.text}
+          </T>
+        </View>
+        <T kind="meta" tone="faint">
+          {time}
+        </T>
+      </View>
+    );
+  return (
+    <View style={{ gap: 10, marginBottom: 16 }}>
+      <View style={st.row}>
+        <Mark size={22} />
+        <T kind="strong">Cortex</T>
+        <T kind="meta" tone="muted">
+          {m.mode} · {time}
+        </T>
+      </View>
+      {m.mode === "offline template" ? (
+        <View style={{ gap: 10 }}>
+          {m.text.split("\n").map((line, index) => (
+            <T key={index} kind="chat" selectable>
+              {line}
             </T>
-            {!!source && (
-              <Card>
-                <T kind="label">
-                  Linked source · {source.created.slice(0, 16)}
-                </T>
-                <T>{source.text}</T>
-                <B
-                  label="Dismiss"
-                  run={() => useSelection.setState({ source: "" })}
-                />
-              </Card>
-            )}
-            <ScrollView
-              ref={scroll}
-              onContentSizeChange={() => scroll.current?.scrollToEnd()}
-              contentContainerStyle={{ gap: 14, paddingVertical: 10 }}
-              style={{ flex: 1 }}
+          ))}
+        </View>
+      ) : (
+        <Markdown text={m.text} />
+      )}
+      {changed && (
+        <T kind="sub" tone="pending">
+          Earlier answer · memory has since changed
+        </T>
+      )}
+      <View style={st.between}>
+        <View style={st.flex}>
+          {!!(count + m.sources.length + m.changes.length) && (
+            <Tap
+              label={indicator}
+              run={inspect}
+              style={{ alignSelf: "flex-start" }}
             >
-              {!s.messages.length && (
-                <Card>
-                  <T kind="head">Start a new thread</T>
-                  <T>
-                    Try “Decision: database = PostgreSQL” or “Proposal: database
-                    = MongoDB”. Ask “Which database are we using?”
-                  </T>
-                </Card>
-              )}
-              {s.messages.map((m) => (
-                <View
-                  key={m.id}
-                  style={{
-                    gap: 6,
+              <View
+                style={[
+                  st.row,
+                  {
+                    backgroundColor: c.soft,
+                    paddingVertical: 7,
+                    paddingHorizontal: 10,
                     borderRadius: 14,
-                    padding: 12,
-                    backgroundColor: m.role === "user" ? c.soft : c.card,
-                  }}
-                >
-                  <T kind="label" tone="muted">
-                    {m.role === "user" ? "You" : "Cortex · " + m.mode} ·{" "}
-                    {new Date(m.created).toLocaleTimeString()}
-                  </T>
-                  {m.role === "assistant" &&
-                    m.memories.some((id) =>
-                      p.memories.some(
-                        (item) =>
-                          item.id === id &&
-                          item.ended &&
-                          item.ended > m.created,
-                      ),
-                    ) && (
-                      <T kind="label" tone="danger">
-                        Earlier answer · evidence has changed
-                      </T>
-                    )}
-                  {m.role === "assistant" && m.mode !== "offline template" ? (
-                    <Body text={m.text} />
-                  ) : (
-                    <T>{m.text}</T>
-                  )}
-                  {m.role === "assistant" && (
-                    <View style={st.row}>
-                      {!!(m.sources.length + m.changes.length) && (
-                        <B
-                          label={
-                            m.memories.length +
-                            " used · " +
-                            m.changes.length +
-                            " saved"
-                          }
-                          run={() => inspect(m)}
-                        />
-                      )}
-                      <B
-                        label="Copy"
-                        run={() => Clipboard.setStringAsync(m.text)}
-                      />
-                      <B
-                        label={saved === m.id ? "Saved" : "Save"}
-                        disabled={busy || saved === m.id}
-                        run={async () => {
-                          if (await w.write("/notes", { source: m.id }))
-                            setSaved(m.id);
-                        }}
-                      />
-                    </View>
-                  )}
-                </View>
-              ))}
-              {controller && <T>{answer || "Working…"}</T>}
-            </ScrollView>
-            {!!(error || w.error) && (
-              <View style={st.row}>
-                <T tone="danger">{error || w.error}</T>
-                <B label="Refresh" run={w.refresh} />
-              </View>
-            )}
-            <View
-              style={{ flexDirection: "row", gap: 8, alignItems: "center" }}
-            >
-              <Field
-                multiline
-                placeholder="Message Cortex"
-                value={draft}
-                onChangeText={edit}
-                editable={!busy}
-                maxLength={1500}
-                style={{ flex: 1, maxHeight: 115 }}
-              />
-              {controller ? (
-                <B label="Stop" run={() => controller.abort()} />
-              ) : (
-                <B
-                  primary
-                  label={error ? "Retry" : "Send"}
-                  disabled={!draft.trim() || busy}
-                  run={send}
-                />
-              )}
-            </View>
-            {history && (
-              <Sheet close={() => show(false)} title="Conversations">
-                {p.sessions
-                  .map((item, i) => (
-                    <B
-                      key={item.id}
-                      label={
-                        i +
-                        1 +
-                        " · " +
-                        (item.messages[0]?.text.slice(0, 74) ||
-                          "New conversation")
-                      }
-                      run={() => {
-                        w.select(p.id, item.id);
-                        show(false);
-                      }}
-                    />
-                  ))
-                  .reverse()}
-              </Sheet>
-            )}
-            {detail && (
-              <Sheet
-                close={() => inspect(undefined)}
-                title="Evidence at response time"
+                    gap: 6,
+                  },
+                ]}
               >
-                {p.memories
-                  .filter((m) =>
-                    [...detail.changes, ...detail.memories].includes(m.id),
-                  )
-                  .map((m) => (
-                    <T key={m.id}>
-                      {m.subject} · {m.value} · now {m.status}
-                    </T>
-                  ))}
-                {evidence?.map(({ session, m }) => (
-                  <Card key={m.id}>
-                    <T>{m.text}</T>
-                    <B
-                      label={new Date(m.created).toLocaleString()}
-                      run={() => {
-                        w.select(p.id, session.id, m.id);
-                        inspect(undefined);
-                      }}
-                    />
-                  </Card>
-                ))}
-              </Sheet>
-            )}
-          </>
+                <Layers color={c.accent} size={15} />
+                <T kind="sub" tone="accent" style={{ fontWeight: "600" }}>
+                  {indicator}
+                </T>
+                <ChevronRight color={c.accent} size={13} />
+              </View>
+            </Tap>
+          )}
+        </View>
+        <View style={{ flexDirection: "row" }}>
+          <IconButton
+            label={copied ? "Copied" : "Copy"}
+            icon={copied ? Check : Copy}
+            run={async () => {
+              await Clipboard.setStringAsync(m.text);
+              copy(true);
+              setTimeout(() => copy(false), 1800);
+            }}
+          />
+          <IconButton
+            label={saved ? "Saved" : "Save"}
+            icon={saved ? BookmarkCheck : Bookmark}
+            active={saved}
+            disabled={saved || w.busy}
+            run={() => w.write("/notes", { source: m.id })}
+          />
+        </View>
+      </View>
+    </View>
+  );
+}
+function Conversation({ w }: { w: Workspace }) {
+  const { p, s } = w,
+    c = useColors(),
+    selected = useSelection();
+  const [sheet, show] = useState(""),
+    [detail, inspect] = useState<Message>(),
+    [stream, delta] = useState(""),
+    [away, setAway] = useState(false);
+  const scroll = useRef<FlatList<Message>>(null),
+    follow = useRef(true);
+  const list = s!.messages;
+  const source = list.find((x) => x.id === selected.source);
+  const hasCurrent = p!.memories.some((m) => m.status === "confirmed");
+  const decision = p!.memories.findLast(
+    (m) => m.category === "decision" && m.status === "confirmed",
+  );
+  const sessionNo = p!.sessions.indexOf(s!) + 1;
+  const empty = useMemo(
+    () => (
+      <Enter>
+        <View style={{ gap: 16, paddingVertical: 32 }}>
+          <Mark size={44} />
+          <T kind="hero">What are we exploring today?</T>
+          <T tone="muted">
+            {hasCurrent
+              ? "Start with your saved research or ask a new question."
+              : "Record a choice with “Decision: subject = value”. Use “Proposal:” for an alternative."}
+          </T>
+          {hasCurrent && (
+            <Row
+              icon={Layers}
+              title="Review project knowledge"
+              run={() => router.navigate("/memory")}
+            />
+          )}
+          {decision && (
+            <Row
+              icon={History}
+              title={"See " + decision.subject + " history"}
+              run={() => openMemory(decision.id)}
+            />
+          )}
+          <Row
+            icon={MessageCircle}
+            title="Previous conversations"
+            run={() => show("history")}
+          />
+        </View>
+      </Enter>
+    ),
+    [decision, hasCurrent],
+  );
+  function bottom() {
+    follow.current = true;
+    scroll.current?.scrollToEnd({ animated: false });
+    setAway(false);
+  }
+  return (
+    <>
+      <View
+        style={{
+          paddingHorizontal: 18,
+          paddingTop: 4,
+          gap: 2,
+          borderBottomWidth: 1,
+          borderColor: c.line,
+          paddingBottom: 10,
+        }}
+      >
+        <View style={st.between}>
+          <Selector w={w} />
+          <View style={{ flexDirection: "row", marginRight: -8 }}>
+            <IconButton
+              label="History"
+              icon={History}
+              run={() => show("history")}
+            />
+            <IconButton
+              label="New conversation"
+              icon={SquarePen}
+              disabled={!!stream || w.busy}
+              run={() => w.write("/sessions")}
+            />
+            <IconButton
+              label="Conversation options"
+              icon={Ellipsis}
+              run={() => show("options")}
+            />
+          </View>
+        </View>
+        <T kind="strong" lines={1}>
+          {list[0]?.text || "New conversation"}
+        </T>
+        <T kind="meta" tone="muted">
+          {p!.demo ? "Synthetic · " : ""}Session {sessionNo} ·{" "}
+          {selected.live ? "Live AI enabled" : "Offline templates"}
+        </T>
+      </View>
+      {!!w.error && <ErrorBox error={w.error} retry={w.refresh} />}
+      {!!source && (
+        <View
+          style={[
+            st.row,
+            { paddingLeft: 20, paddingVertical: 8, backgroundColor: c.soft },
+          ]}
+        >
+          <View style={st.flex}>
+            <T kind="meta" tone="accent">
+              Linked source · {date(source.created)}
+            </T>
+            <T lines={3}>{source.text}</T>
+          </View>
+          <IconButton
+            label="Read linked source"
+            icon={ArrowUpRight}
+            run={() => show("source")}
+          />
+          <IconButton
+            label="Dismiss"
+            icon={X}
+            run={() => useSelection.setState({ source: "" })}
+          />
+        </View>
+      )}
+      <FlatList
+        ref={scroll}
+        style={st.flex}
+        data={list}
+        keyExtractor={(m) => m.id}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        contentContainerStyle={{ paddingHorizontal: 20, paddingVertical: 16 }}
+        onContentSizeChange={() => {
+          if (follow.current) scroll.current?.scrollToEnd({ animated: false });
+        }}
+        onScroll={({ nativeEvent: e }) => {
+          if (!list.length) return;
+          const next =
+            e.contentSize.height -
+              e.layoutMeasurement.height -
+              e.contentOffset.y >
+            120;
+          follow.current = !next;
+          setAway(next);
+        }}
+        scrollEventThrottle={100}
+        renderItem={({ item }) => (
+          <Bubble w={w} m={item} inspect={() => inspect(item)} />
         )}
-        {p?.archived && <T>Restore this workspace on Home before chatting.</T>}
-        {!p && <T>{w.error || "Select a workspace on Home."}</T>}
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+        ListEmptyComponent={empty}
+        ListFooterComponent={
+          stream ? (
+            <Enter>
+              <T kind="chat">{stream}</T>
+            </Enter>
+          ) : undefined
+        }
+      />
+      {away && (
+        <View style={{ alignItems: "center" }}>
+          <IconButton
+            icon={ArrowDown}
+            label="Latest messages"
+            active
+            run={bottom}
+          />
+        </View>
+      )}
+      <Composer w={w} stream={delta} />
+      {detail && (
+        <Evidence w={w} msg={detail} close={() => inspect(undefined)} />
+      )}
+      {sheet === "source" && source && (
+        <Sheet title="Linked source" close={() => show("")}>
+          <T kind="sub" tone="muted">
+            {date(source.created)}
+          </T>
+          <T selectable>{source.text}</T>
+        </Sheet>
+      )}
+      {sheet === "options" && (
+        <Sheet title="Conversation" close={() => show("")}>
+          <Row
+            icon={Layers}
+            title="Review memory"
+            run={() => {
+              show("");
+              router.navigate("/memory");
+            }}
+          />
+          <Row
+            icon={Bookmark}
+            title="Saved messages"
+            run={() => {
+              show("");
+              router.navigate("/library");
+            }}
+          />
+          <Row
+            icon={RotateCw}
+            title="Refresh data"
+            run={() => {
+              show("");
+              w.refresh();
+            }}
+          />
+        </Sheet>
+      )}
+      {sheet === "history" && (
+        <Sheet title="Conversations" close={() => show("")}>
+          {p!.sessions
+            .map((session, i) => (
+              <View key={session.id}>
+                <Row
+                  title={"Session " + (i + 1)}
+                  sub={session.messages[0]?.text || "New conversation"}
+                  icon={MessageCircle}
+                  tail={
+                    <T kind="meta" tone="muted">
+                      {session.id === s!.id
+                        ? "Open"
+                        : session.messages.length
+                          ? age(session.messages.at(-1)!.created)
+                          : ""}
+                    </T>
+                  }
+                  run={() => {
+                    w.select(p!.id, session.id);
+                    show("");
+                  }}
+                />
+                <Rule />
+              </View>
+            ))
+            .reverse()}
+        </Sheet>
+      )}
+    </>
+  );
+}
+export default function Chat() {
+  const w = useWorkspace();
+  return (
+    <Frame>
+      {w.p && !w.p.archived && w.s ? (
+        <Conversation key={w.s.id} w={w} />
+      ) : (
+        <View style={st.page}>
+          <Notice w={w} />
+        </View>
+      )}
+    </Frame>
   );
 }
