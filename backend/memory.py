@@ -26,19 +26,22 @@ def contains(text, value):
     return bool(re.search(r"(?<!\w)" + re.escape(norm(value)) + r"(?!\w)", norm(text)))
 
 
+Category = Literal[
+    "fact",
+    "preference",
+    "research objective",
+    "decision",
+    "observation",
+    "hypothesis",
+    "constraint",
+    "task",
+    "research finding",
+    "open question",
+]
+
+
 class Candidate(BaseModel):
-    category: Literal[
-        "fact",
-        "preference",
-        "research objective",
-        "decision",
-        "observation",
-        "hypothesis",
-        "constraint",
-        "task",
-        "research finding",
-        "open question",
-    ] = "decision"
+    category: Category = "decision"
     subject: str = Field(min_length=1, max_length=100)
     value: str = Field(min_length=1, max_length=400)
     reason: str = Field(default="", max_length=600)
@@ -189,7 +192,13 @@ def extract(p, text):
             valid = any(
                 m.subject == label
                 and m.status == "confirmed"
-                and norm(m.value) == norm(old)
+                and (
+                    norm(m.value) == norm(old)
+                    or (
+                        label == "classifier"
+                        and {norm(m.value), norm(old)} == {"knn", "k-nn"}
+                    )
+                )
                 for m in p.memories
             )
             return Candidate(

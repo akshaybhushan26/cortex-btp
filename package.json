@@ -1,1 +1,1 @@
-{"name":"cortex-btp","private":true,"scripts":{"test":"python3 -m unittest -v","test:e2e":"node demo.cjs","phone":"node apps/mobile/phone.cjs"},"devDependencies":{"@electric-sql/pglite":"^0.6.4","@electric-sql/pglite-pgvector":"^0.2.0","playwright":"1.64.0"}}
+{"name":"cortex-btp","private":true,"scripts":{"test":"python3 -m unittest -v","test:e2e":"node demo.cjs","phone":"node apps/mobile/phone.cjs","phone:live":"node apps/mobile/phone.cjs --live"},"devDependencies":{"@electric-sql/pglite":"^0.6.4","@electric-sql/pglite-pgvector":"^0.2.0","playwright":"1.64.0"}}

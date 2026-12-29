@@ -1,6 +1,10 @@
-# Implementation status · 28 December 2026
+# Implementation status · 29 December 2026
 
-## Mobile redesign
+## Live phone mode · 29 December 2026
+
+The temporary SQLite walkthrough passed with real OpenAI calls using gpt-5.4-mini and text-embedding-3-small. It covered streaming, structured sensor extraction, confirmation, cross-session recall, a tentative alternative, classifier replacement history and abstention. Explicit replacements used the deterministic parser. The live phone launcher passed health, PIN and iOS bundle checks. Physical phone interaction remains unverified. These checks are separate from the recorded offline benchmark.
+
+## Mobile redesign · 28 December 2026
 
 See [the screen comparison](docs/mobile.md) and [the panel walkthrough](docs/demo.md). Home, Chat, Memory, Library, evaluation, preferences and pairing now share a design system. Memory distinguishes tentative alternatives from confirmed decisions, with a linked timeline and source messages. The application reads the existing API and recorded evaluation data. The redesign changed no research algorithms, database migrations or benchmark outputs.
 

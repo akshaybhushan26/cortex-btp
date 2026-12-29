@@ -18,7 +18,14 @@ import {
   Wifi,
   WifiOff,
 } from "lucide-react-native";
-import { api, base, phoneHost, setToken, useSelection } from "./session";
+import {
+  api,
+  base,
+  connection,
+  phoneHost,
+  setToken,
+  useSelection,
+} from "./session";
 import {
   T,
   B,
@@ -54,7 +61,7 @@ export function Settings({
 }) {
   const c = useColors(),
     prefs = usePrefs(),
-    live = useSelection((x) => x.live);
+    { live, liveFailed } = useSelection();
   const cache = useQueryClient(),
     [token, change] = useState(""),
     [error, warn] = useState("");
@@ -114,18 +121,20 @@ export function Settings({
           {base}
         </T>
         <Rule />
-        <T kind="strong">{live ? "Live AI" : "Offline templates"}</T>
+        <T kind="strong">{connection(health, live, liveFailed)}</T>
         <T kind="sub" tone="muted">
-          {phoneHost
-            ? "Your Mac runs the memory engine. Keep it connected to the same trusted Wi-Fi. Live AI is disabled in phone mode."
-            : health?.live
-              ? "Live AI sends eligible messages and context to OpenAI. Explicit decisions still use templates."
+          {health?.live
+            ? "Live AI sends eligible messages and project context to OpenAI. Explicit decisions still use templates."
+            : phoneHost
+              ? "For live AI, configure the Mac API key and restart with npm run phone:live."
               : "Local rules answer from saved project evidence. Live AI requires provider configuration."}
         </T>
         {(health?.live || live) && (
           <B
             label={live ? "Use offline templates" : "Enable live AI"}
-            run={() => useSelection.setState({ live: !live })}
+            run={() =>
+              useSelection.setState({ live: !live, liveFailed: false })
+            }
           />
         )}
         {health?.auth === "supabase" && (

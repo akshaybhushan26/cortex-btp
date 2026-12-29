@@ -20,7 +20,14 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from . import memory, providers
 from .repository import save, store
 
-load_dotenv()
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
+os.environ.setdefault("OPENAI_MODEL", "gpt-5.4-mini")
+os.environ.setdefault("EMBEDDING_MODEL", "text-embedding-3-small")
+if os.getenv("CORTEX_LIVE_PHONE") and not os.getenv("OPENAI_API_KEY", "").strip():
+    print(
+        "Live AI unavailable. Set OPENAI_API_KEY in the root .env and restart phone:live.",
+        flush=True,
+    )
 app = FastAPI(title="Cortex", version="1.0")
 app.add_middleware(
     TrustedHostMiddleware,
@@ -155,7 +162,8 @@ async def health():
         "ok": True,
         "auth": "supabase" if os.getenv("SUPABASE_URL") else "local",
         "live": all(
-            os.getenv(k) for k in ("OPENAI_API_KEY", "OPENAI_MODEL", "EMBEDDING_MODEL")
+            os.getenv(k, "").strip()
+            for k in ("OPENAI_API_KEY", "OPENAI_MODEL", "EMBEDDING_MODEL")
         ),
     }
 
@@ -246,11 +254,14 @@ async def send(pid: UUID, sid: UUID, data: Send, stream: bool = False, owner=pri
             else:
                 memory.turn(p, str(sid), data.text)
         except ValidationError:
+            if data.live:
+                raise HTTPException(
+                    502,
+                    "Invalid memory output. Nothing saved. Retry or use offline mode.",
+                ) from None
             raise HTTPException(422, "Shorten the memory subject, value or reason.")
-        except Exception:  # noqa: BLE001 - never expose provider or DB details at the API boundary
-            raise HTTPException(
-                502, "Generation failed. Nothing saved. Retry or use offline mode."
-            )
+        except Exception as exc:  # noqa: BLE001 - redact provider responses
+            raise HTTPException(502, providers.failure(exc)) from None
         return public(await save(owner, p))
 
     if not stream:

@@ -363,6 +363,9 @@ function Detail({
               {item.value}
             </T>
             {!!item.reason && <T>{item.reason}</T>}
+            <T kind="meta" tone="muted">
+              Importance {Math.round(item.importance * 100)}% · Confidence {Math.round(item.confidence * 100)}%
+            </T>
           </View>
           {original && (
             <Tap label="Original source" run={() => openSource(w, original.id)}>

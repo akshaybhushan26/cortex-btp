@@ -22,6 +22,8 @@ import {
 } from "lucide-react-native";
 import {
   api,
+  useHealth,
+  connection,
   useWorkspace,
   useSelection,
   type Project,
@@ -191,11 +193,19 @@ function Composer({
         useSelection.getState().pid === selected.pid &&
         useSelection.getState().sid === selected.sid
       ) {
+        if (
+          selected.live &&
+          next.sessions.find((session) => session.id === s.id)?.messages.at(-1)
+            ?.mode !== "offline template"
+        )
+          useSelection.setState({ liveFailed: false });
         w.commit(next, s.id);
         edit("");
         resize(44);
       }
     } catch (e) {
+      if (selected.live && !abort.signal.aborted)
+        useSelection.setState({ liveFailed: true });
       warn(
         abort.signal.aborted
           ? "Stopped. Refresh to check saved messages."
@@ -424,6 +434,7 @@ function Bubble({
 function Conversation({ w }: { w: Workspace }) {
   const { p, s } = w,
     c = useColors(),
+    health = useHealth(),
     selected = useSelection();
   const [sheet, show] = useState(""),
     [detail, inspect] = useState<Message>(),
@@ -516,7 +527,7 @@ function Conversation({ w }: { w: Workspace }) {
         </T>
         <T kind="meta" tone="muted">
           {p!.demo ? "Synthetic · " : ""}Session {sessionNo} ·{" "}
-          {selected.live ? "Live AI enabled" : "Offline templates"}
+          {connection(health, selected.live, selected.liveFailed)}
         </T>
       </View>
       {!!w.error && <ErrorBox error={w.error} retry={w.refresh} />}
@@ -603,6 +614,16 @@ function Conversation({ w }: { w: Workspace }) {
       )}
       {sheet === "options" && (
         <Sheet title="Conversation" close={() => show("")}>
+          {selected.live && (
+            <Row
+              icon={RotateCw}
+              title="Use offline templates"
+              run={() => {
+                useSelection.setState({ live: false, liveFailed: false });
+                show("");
+              }}
+            />
+          )}
           <Row
             icon={Layers}
             title="Review memory"

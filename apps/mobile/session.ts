@@ -20,6 +20,8 @@ export type Memory = {
   category: string;
   subject: string;
   value: string;
+  importance: number;
+  confidence: number;
   reason: string;
   status: string;
   created: string;
@@ -45,6 +47,7 @@ type Selection = {
   pid: string;
   sid: string;
   live: boolean;
+  liveFailed: boolean;
   source: string;
   detail: string;
   review: boolean;
@@ -53,6 +56,7 @@ export const useSelection = create<Selection>(() => ({
   pid: "",
   sid: "",
   live: false,
+  liveFailed: false,
   source: "",
   detail: "",
   review: false,
@@ -223,4 +227,26 @@ export function useWorkspace() {
     },
     path,
   };
+}
+
+export function useHealth() {
+  const query = useQuery({
+    queryKey: ["health"],
+    queryFn: ({ signal }) =>
+      api<{ live: boolean; auth: string }>("/health", undefined, "GET", signal),
+    refetchInterval: 15000,
+    refetchOnWindowFocus: true,
+    retry: false,
+  });
+  return query.isError ? undefined : query.data;
+}
+
+export function connection(
+  health: { live: boolean } | undefined,
+  live: boolean,
+  failed: boolean,
+) {
+  if (!health || (live && (!health.live || failed)))
+    return "Connection unavailable";
+  return live ? "Live AI" : "Offline mode";
 }

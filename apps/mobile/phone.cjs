@@ -6,6 +6,14 @@ const { networkInterfaces } = require("node:os");
 const { resolve } = require("node:path");
 const { toQR } = require("toqr");
 const root = resolve(__dirname, "../..");
+const live = process.argv.includes("--live");
+const expoEnv = Object.fromEntries(
+  Object.entries(process.env).filter(
+    ([key]) =>
+      !key.includes("OPENAI") &&
+      !["EMBEDDING_MODEL", "CORTEX_PHONE_PIN"].includes(key),
+  ),
+);
 const interfaces = networkInterfaces();
 const candidates = Object.entries(interfaces)
   .filter(([name]) => /^en\d+$/.test(name))
@@ -71,7 +79,7 @@ function stop(code = 0) {
 function start(cmd, args, cwd, env) {
   const child = spawn(cmd, args, {
     cwd,
-    env: { ...process.env, ...env },
+    env: { ...env },
     stdio: ["ignore", "inherit", "inherit"],
   });
   children.push(child);
@@ -98,11 +106,12 @@ page.listen(8091, "127.0.0.1", () => {
     ],
     root,
     {
+      ...process.env,
       CORTEX_PHONE_PIN: pin,
       CORTEX_HOSTS: address,
       SUPABASE_URL: "",
       DATABASE_URL: "",
-      OPENAI_API_KEY: "",
+      ...(live ? { CORTEX_LIVE_PHONE: "1" } : { OPENAI_API_KEY: "" }),
     },
   );
   start(
@@ -110,6 +119,8 @@ page.listen(8091, "127.0.0.1", () => {
     ["start", "--lan", "--go", "--port", "8081"],
     __dirname,
     {
+      ...expoEnv,
+      EXPO_NO_DOTENV: "1",
       EXPO_PUBLIC_CORTEX_PHONE: address,
       REACT_NATIVE_PACKAGER_HOSTNAME: address,
       CI: "1",

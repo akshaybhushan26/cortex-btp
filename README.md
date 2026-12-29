@@ -4,7 +4,7 @@ Delhi Technological University · Electrical Engineering · Major Project-I · G
 
 **Design and Development of a Hierarchical Memory Architecture for Persistent AI Research Assistants**
 
-Cortex is an Expo client and Python memory engine. Its tested presentation mode runs on a Mac with a local API. It records explicit decisions, keeps tentative alternatives separate and explains changes with source messages. The default responses are labeled templates. Live AI is opt-in and unverified.
+Cortex is an Expo client and Python memory engine. Its tested presentation mode runs on a Mac with a local API. It records explicit decisions, keeps tentative alternatives separate and explains changes with source messages. The default responses are labeled templates. Live AI is opt-in. The synthetic live API walkthrough passed on 29 December 2026.
 
 [Mobile screenshots](docs/mobile.md) · [Three-minute walkthrough](docs/demo.md) · [Status](IMPLEMENTATION_STATUS.md) · [Engineering review](AUDIT.md) · [Results](docs/evaluation.md) · [Viva](docs/viva.md)
 
@@ -29,7 +29,20 @@ npm run phone
 
 Open [the pairing page](http://127.0.0.1:8091/) on the Mac. Scan the QR with the iPhone Camera, open Expo Go, grant Local Network access and enter the eight-digit code in Cortex. Leave the terminal running. No simulator is involved. Android users can scan inside Expo Go. If the Mac has multiple networks, use `CORTEX_LAN_IP=192.168.1.39 npm run phone` with the Mac's actual private IPv4 address.
 
-Phone mode starts Expo on port 8081 and a separate local SQLite API on the Mac's private address at port 8010. It shares the local workspace database and disables hosted auth, live generation and hosted database access for this process. The pairing page stays on Mac loopback. The code is valid until you stop the process. Expo development traffic and the code travel over HTTP. Use only a trusted network and non-sensitive data. If connection fails, check firewall permissions for Node and Python, disable client isolation or use a private hotspot. Stop with Ctrl+C and restart after changing networks. The iPhone must be able to reach the Mac throughout the demo.
+Phone mode starts Expo on port 8081 and a separate local SQLite API on the Mac's private address at port 8010. Both phone commands share the local workspace database and disable hosted auth and hosted database access. The default command also disables live generation. The pairing page stays on Mac loopback. The code is valid until you stop the process. Expo development traffic and the code travel over HTTP. Use only a trusted network and non-sensitive data. If connection fails, check firewall permissions for Node and Python, disable client isolation or use a private hotspot. Stop with Ctrl+C and restart after changing networks. The iPhone must be able to reach the Mac throughout the demo.
+
+### Optional live phone demonstration
+
+Use the repository root `.env` only. If it does not exist, copy `.env.example` once. Set `OPENAI_API_KEY` locally. Defaults are `OPENAI_MODEL=gpt-5.4-mini` and `EMBEDDING_MODEL=text-embedding-3-small`. Keep credentials out of the mobile directory. Stop the previous phone launcher with Ctrl+C before starting another.
+
+```sh
+.api/bin/python -m backend.live_smoke
+npm run phone:live
+```
+
+The first command makes a small paid check using synthetic data and temporary SQLite. It exercises five streamed answers, two structured extractions and associated embeddings on the expected path. Read the answers before presenting. The second starts phone mode. Pair again, then choose Home → Settings → Enable live AI. Eligible messages, recent discussion and memory context go to OpenAI. Use synthetic data only. Health reports configuration. Verify the model label on an actual answer. Explicit commands keep their offline template label. A structured proposal uses a template receipt.
+
+Switch back with Chat → … → Use offline templates or restart with `npm run phone`. See the [two-minute script](docs/demo.md#two-minute-live-demonstration).
 
 ## Optional simulator and browser workflow
 

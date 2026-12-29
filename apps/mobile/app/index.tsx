@@ -3,7 +3,6 @@ import { View } from "react-native";
 import { router } from "expo-router";
 import { useForm, Controller } from "react-hook-form";
 import { z } from "zod";
-import { useQuery } from "@tanstack/react-query";
 import {
   Settings2,
   ChartNoAxesColumn,
@@ -24,7 +23,7 @@ import {
   Clock3,
   ChevronRight,
 } from "lucide-react-native";
-import { api, useWorkspace, useSelection } from "../session";
+import { useHealth, useWorkspace, useSelection } from "../session";
 import {
   Screen,
   Mark,
@@ -85,11 +84,7 @@ export default function Home() {
   const { control, handleSubmit, reset } = useForm({
     defaultValues: { name: "" },
   });
-  const health = useQuery({
-    queryKey: ["health"],
-    queryFn: () => api<{ live: boolean; auth: string }>("/health"),
-    refetchOnWindowFocus: true,
-  });
+  const health = useHealth();
   function open(name: string) {
     reset({ name: name === "Rename" ? p?.name || "" : "" });
     setError("");
@@ -386,7 +381,7 @@ export default function Home() {
         >
           {modal === "Memory evaluation" && <Evaluation />}
           {modal === "Settings" && (
-            <Settings w={w} health={health.data} open={open} demo={demo} />
+            <Settings w={w} health={health} open={open} demo={demo} />
           )}
           {["Create project", "Rename"].includes(modal) && (
             <>
